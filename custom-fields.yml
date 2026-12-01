@@ -1,17 +1,18 @@
 # ============================================================================
 # Custom Form Fields Reference (custom-fields.yml)
 # ============================================================================
-# Docs: https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
+# Docs:           https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
+# Best Practices: https://help.trmnl.com/en/articles/11395668-recipe-best-practices
 # Visual Builder: https://trmnl.com/form-builder
 #
 # HOW THIS FILE IS USED:
 # - In the TRMNL Web UI: Paste this YAML into the "Form Fields" box in your
 #   Private Plugin settings.
 # - In ZIP Exports / GitHub Sync / `trmnlp`: Nest this list under the
-#   `custom_fields:` key inside `settings.yml`.
+#   `custom_fields:` key inside `src/settings.yml`.
 #
 # ACCESSING VALUES:
-# - In Liquid Markup:
+# - In Liquid Markup (note plural `custom_fields_values`!):
 #     {{ trmnl.plugin_settings.custom_fields_values.api_key }}
 # - In Polling URL, Polling Headers, or Polling Body:
 #     https://api.example.com/v1/data?api_key={{ api_key | url_encode }}
@@ -23,38 +24,57 @@
 # - name:       User-facing field label
 #
 # OPTIONAL KEYS:
-# - description:        Secondary label (HTML-friendly)
-# - description-LOCALE: Localized description (e.g., `description-de`, `description-es-ES`)
-# - help_text:          Tertiary label (HTML-friendly)
-# - optional:           Boolean. Fields are REQUIRED by default unless `optional: true` is set!
-# - default:            Default value if blank (for `select`, must be lowercase parameterized value)
-# - placeholder:        Example value when input is empty (supported on url, string, text, number, code)
-# - group:              Combines multiple fields into a collapsible accordion section
+# - description:            Secondary label (HTML-friendly; embed links as <a href="..." class="underline">)
+# - description-LOCALE:     Localized description (e.g., `description-de`, `description-es-ES`)
+# - help_text:              Tertiary label (HTML-friendly)
+# - optional:               Boolean. Fields are REQUIRED by default unless `optional: true` is set!
+# - default:                Default value if blank (for `select`, must match the lowercase stored value)
+# - placeholder:            Example value when input is empty (supported on url, string, text, number, code)
+# - group:                  Combines multiple fields into a collapsible accordion section
 # - conditional_validation: Dynamically show/hide or require other fields based on this field's value
 #
-# SUPPORTED FIELD TYPES (`field_type`):
-# - author_bio:             Plugin README block (required by Chef linter for publishing Recipes)
+# RECIPE LINTER RULES (`trmnlp lint`) TO KEEP IN MIND:
+# - `author_contact_method`: `author_bio` needs `email_address`, `github_url`, or `learn_more_url`
+#   (a Discord link or a link to your plugin's data source API alone is not enough)
+# - `select_options_split_label_and_value`: Write select label/value pairs as unquoted YAML mappings
+#   (`- Source A: source_a`), NEVER as a quoted string (`- "Source A: source_a"`)
+# - `yes_no_selects_are_boolean`: Use `field_type: boolean` instead of a Yes/No `select`
+# - `coordinates_use_lat_lon`: Use one `lat_lon` field instead of separate latitude/longitude fields
+# - `no_refresh_rate_field`: Do not add a field controlling refresh/rotation frequency (playlist handles it)
+# - `custom_field_links_embedded`: Embed `https://` links in descriptions with `<a href="..." class="underline">`
+# - `webhook_url_shown`: Webhook recipes must include a `copyable_webhook_url` field
+# - `custom_fields_used`: Every declared field must be referenced in polling settings, markup, or transform
+#
+# SUPPORTED FIELD TYPES (`field_type`, synced with trmnlp form_fields.yml):
+# - author_bio:             Plugin README block (required when publishing Recipes)
 # - string:                 Single-line text input (supports `maxlength`, `placeholder`)
 # - password:               Masked single-line input for API keys/secrets
 # - text:                   Multi-line textarea (supports `rows`, `maxlength`, `placeholder`)
 # - code:                   Monospace multi-line textarea (supports `rows`, `placeholder`)
+# - json:                   JSON text input with validation
 # - number:                 Numeric input (supports `min`, `max`, `step`, `placeholder`)
-# - boolean:                Checkbox toggle (`default: true` or `default: false`)
-# - select:                 Dropdown menu (`options` array, `multiple: true` for multi-select; values stored lowercase!)
+# - boolean:                Switch toggle (TRMNL saves values as strings `"true"` / `"false"`)
+# - select:                 Dropdown menu (`options` array, `multiple: true` for multi-select; values stored lowercase)
 # - url:                    URL input with validation
 # - date:                   Date picker (YYYY-MM-DD; `default: "today"` supported)
-# - time:                   Time picker (HH:SS)
+# - time:                   Time picker (HH:MM)
 # - time_zone:              Time zone selector
 # - multi_string:           Multiple comma-separated values
-# - lat_lon:                Latitude/Longitude coordinate input
+# - lat_lon:                Latitude/Longitude coordinate picker with map
+# - hidden:                 Hidden form field for internal state/defaults
 # - copyable:               Read-only text with click-to-copy button (requires `value`)
-# - copyable_webhook_url:   Click-to-copy button auto-populated with the plugin's Webhook URL
+# - copyable_webhook_url:   Click-to-copy field auto-populated with the plugin's Webhook URL
 # - plugin_instance_select: Dropdown of user's active plugin instances (for `plugin_merge` strategy)
+# - oauth_provider_select:  OAuth provider selector
+# - google_photos_picker:   Google Photos album/photo picker
+# - modal_trigger:          Button opening a custom configuration modal
 # - xhrSelect:              Dynamic dropdown populated from `endpoint:` (client-side) or `remote:` (server-side)
 # - xhrSelectSearch:        Searchable dynamic dropdown populated from `endpoint:`
+# - xhrString:              Dynamic string input backed by an XHR endpoint
+# - xhrFunction:            Custom XHR-backed field function
 # ============================================================================
 
-# 1. Author Bio (Required by Chef linter when publishing as a Recipe)
+# 1. Author Bio (Required when publishing as a Recipe; include a reachable non-Discord contact)
 - keyname: about
   name: About This Plugin
   field_type: author_bio
@@ -69,20 +89,21 @@
 - keyname: api_key
   field_type: password
   name: API Key
-  description: Required for authenticating with the data service
+  description: >-
+    Create a key in your <a href="https://example.com/settings" class="underline">account settings</a>
   placeholder: sk_live_...
   optional: true
 
-# 3. Select Field with Conditional Validation
-# Note: Option values are stored in lowercase (e.g. "Source A" -> "source_a", or use "Label: value")
+# 3. Select Field with Label: Value Mappings & Conditional Validation
+# IMPORTANT: Write `- Label: value` as unquoted YAML mappings (NOT `- "Label: value"`).
 - keyname: data_source
   field_type: select
   name: Data Source
   description: Select which data source to display
   options:
-    - "Source A: source_a"
-    - "Source B: source_b"
-    - "Custom URL: custom"
+    - Source A: source_a
+    - Source B: source_b
+    - Custom URL: custom
   default: source_a
   conditional_validation:
     - when: custom
@@ -99,7 +120,7 @@
   description: Custom JSON endpoint to poll when Data Source is set to Custom URL
   optional: true
 
-# 5. Boolean Toggle Field
+# 5. Boolean Toggle Field (TRMNL saves values as strings "true" or "false")
 - keyname: show_details
   field_type: boolean
   name: Show Additional Details

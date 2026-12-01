@@ -1,15 +1,25 @@
 // Optional JavaScript transform script for TRMNL plugins.
 // Rename to `src/transform.js` to activate.
 //
-// Standard runtime defines `transform(input)`:
-//   function transform(input) { return { ...input }; }
+// Serverless runtime (default in trmnlp; runs in Node 24):
+//   function run(input) { return input; }
 //
-// Serverless runtime defines `run(input)`:
-//   function run(input) { return { ...input }; }
+// Legacy/default runtime (set `transform_runtime: disabled` in .trmnlp.yml):
+//   function transform(input) { return input; }
+//
+// Critical rules:
+// - The parameter is `input` (never `data`).
+// - Never return `{}` or `[]` — empty returns silently kill the template.
+//   If the input shape is unexpected, return `input` unchanged.
+// - Keep serverless transforms within TRMNL's limits (5 seconds, 128 MB).
 //
 // Docs: https://github.com/usetrmnl/trmnlp
 
-function transform(input) {
+function run(input) {
+  if (!input || typeof input !== "object") {
+    return input;
+  }
+
   return {
     ...input,
   };

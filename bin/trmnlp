@@ -1,47 +1,52 @@
 #!/usr/bin/env bash
 #
-# Wrapper script for TRMNL's official `trmnlp` CLI (https://github.com/usetrmnl/trmnlp).
-# Uses the local `trmnl_preview` Ruby gem if installed, or falls back to the `trmnl/trmnlp` Docker image.
+# Official wrapper script for TRMNL's `trmnlp` CLI (https://github.com/usetrmnl/trmnlp).
+# Uses the local `trmnl_preview` Ruby gem if installed, or runs the `trmnl/trmnlp` Docker image
+# via its bundled `run_in_docker` launcher (which stays up to date automatically).
 #
-set -euo pipefail
 
+# Pin a specific release (v0.22.0 or later) for reproducibility, e.g. trmnl/trmnlp:v0.35.0
 IMAGE="${TRMNLP_IMAGE:-trmnl/trmnlp}"
 
-# Use local `trmnlp` gem if available on PATH (ignoring this wrapper script itself)
-GEM="$(command -v trmnlp || true)"
-if [ -n "$GEM" ] && ! [ "$GEM" -ef "$0" ] && ! grep -qs "TRMNLP_IMAGE" "$GEM"; then
-  exec "$GEM" "$@"
+# Saved on the PATH as `trmnlp`, this script is what `command -v trmnlp` finds: not a gem. Nor is
+# another copy of it there (it names run_in_docker): that one would run its own image, not the one above.
+GEM="$(command -v trmnlp)"
+if [ -n "$GEM" ] && ! [ "$GEM" -ef "$0" ] && ! grep -qs run_in_docker "$GEM"
+then
+    exec "$GEM" "$@"
 fi
 
-if ! command -v docker &>/dev/null; then
-  echo "Error: neither 'trmnlp' gem nor 'docker' found. Install one of:" >&2
-  echo "  gem install trmnl_preview" >&2
-  echo "  https://docs.docker.com/get-docker/" >&2
-  exit 1
+if ! command -v docker &> /dev/null
+then
+    echo "Install the trmnl_preview gem:
+
+  gem install trmnl_preview
+
+Or install Docker:
+
+    https://docs.docker.com/get-docker/"
+    exit 1
 fi
 
-CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/trmnlp"
+# The steps that run the image live in the image, so this copy in the plugin never goes out of date.
+# Once a day a newer image is pulled and those steps are taken from it. With no network, the image
+# already here is used.
 CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/trmnl"
-mkdir -p "$CONFIG_DIR" "$CACHE_DIR"
-
-CONTAINER_HOME="/root"
-# Mount --tmpfs /tmp so any stale /tmp/.X99-lock baked into the image is cleared and Xvfb starts cleanly
-ARGS=(--rm --tmpfs /tmp --entrypoint /app/bin/trmnlp)
-
-if [ -t 0 ] && [ -t 1 ]; then
-  ARGS+=(--interactive --tty)
+RUN_IN_DOCKER="$CACHE_DIR/run_in_docker/${IMAGE//[^a-zA-Z0-9._-]/_}"
+if [ -z "$(find "$RUN_IN_DOCKER" -mtime -1 2> /dev/null)" ]; then
+    mkdir -p "$(dirname "$RUN_IN_DOCKER")"
+    docker pull --quiet "$IMAGE" > /dev/null 2>&1
+    if docker run --rm --entrypoint cat "$IMAGE" /app/templates/run_in_docker > "$RUN_IN_DOCKER.$$" 2> /dev/null
+    then
+        mv "$RUN_IN_DOCKER.$$" "$RUN_IN_DOCKER"
+    else
+        rm -f "$RUN_IN_DOCKER.$$"
+    fi
 fi
 
-if [ "${1:-}" = "serve" ]; then
-  PORT="${TRMNLP_PORT:-4567}"
-  ARGS+=(--publish "${PORT}:4567")
+if ! [ -s "$RUN_IN_DOCKER" ]; then
+    echo "Could not run $IMAGE. Check that Docker is running and that the image is v0.22.0 or later."
+    exit 1
 fi
 
-exec docker run "${ARGS[@]}" \
-  --env CI \
-  --env TRMNL_API_KEY \
-  --env TRMNLP_IMAGE="$IMAGE" \
-  --volume "$CONFIG_DIR:$CONTAINER_HOME/.config/trmnlp" \
-  --volume "$CACHE_DIR:$CONTAINER_HOME/.cache/trmnl" \
-  --volume "$(pwd):/plugin" \
-  "$IMAGE" "$@"
+IMAGE="$IMAGE" exec bash "$RUN_IN_DOCKER" "$@"

@@ -1,28 +1,38 @@
 # ============================================================================
-# TRMNL Private Plugin Configuration (settings.yml)
+# TRMNL Private Plugin Configuration (src/settings.yml)
 # ============================================================================
-# Reference:
-# - Private Plugins: https://help.trmnl.com/en/articles/9510536-private-plugins
-# - Plugin Strategies: https://help.trmnl.com/en/articles/17434705-plugin-strategies
-# - Import/Export Spec: https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins
-# - Custom Form Builder: https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
+# Changes to this file will be overwritten by `trmnlp pull`.
+#
+# Official References:
+# - Private Plugins:        https://help.trmnl.com/en/articles/9510536-private-plugins
+# - Plugin Strategies:      https://help.trmnl.com/en/articles/17434705-plugin-strategies
+# - Import/Export Spec:     https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins
+# - Custom Form Builder:    https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
+# - Recipe Best Practices:  https://help.trmnl.com/en/articles/11395668-recipe-best-practices
 # - Local Dev CLI (trmnlp): https://github.com/usetrmnl/trmnlp
 # ============================================================================
 ---
-# Plugin Name (for organizing in Playlists and Plugins list)
+# Plugin Name (<= 50 chars, starts with a capital letter; checked by `trmnlp lint`)
 name: Example Plugin
 
-# Optional one-line summary (up to 35 characters; checked by `trmnlp lint`)
+# Optional one-line summary (<= 35 chars; checked by `trmnlp lint`, shown by `trmnlp list`)
 description: Template plugin for TRMNL devices
 
-# Pin TRMNL Design System version ("latest" or specific version like "3.4.0")
+# Optional free-text overview shown on published Recipe pages (line breaks preserved).
+# First 120 chars feed link previews. Use >= 100 words for search engine indexing
+# (`trmnlp lint` flags non-empty overviews shorter than 100 words).
+# recipe_overview: |
+#   Describe what your Recipe displays, why someone would install it, and how it works...
+
+# TRMNL Design System version ("latest" tracks newest release, or pin e.g. "3.4.7")
 # Docs: https://trmnl.com/framework/docs/3.4
-framework_version: "3.4.0"
+framework_version: latest
 
 # Data Strategy: How data reaches TRMNL before rendering
 # Options:
 # - polling:       TRMNL fetches your URL(s) on a schedule (JSON, XML, RSS, CSV, plain text)
 # - webhook:       Your service POSTs {"merge_variables": {...}} to TRMNL's webhook URL (max 5KB, 10KB on TRMNL+)
+#                  Note: Published webhook recipes must include a `copyable_webhook_url` custom field!
 # - plugin_merge:  Combines data already fetched by other plugins on your account
 # - static:        Hardcoded JSON string in `static_data`
 # - async_polling: Server responds HTTP 202 immediately, then POSTs to {{ callback_url }} within 15m
@@ -36,15 +46,15 @@ refresh_interval: 15
 # ============================================================================
 # Polling Strategy Configuration (used when strategy is 'polling' or 'async_polling')
 # ============================================================================
-# Provide 1 or more URLs (line-break separated).
+# Provide 1 or more complete http(s) URLs (line-break separated).
 # - Single URL: fields are available at root (e.g., {{ value }}, or {{ data[0] }} if root is an array)
 # - Multiple URLs: available under indexed nodes ({{ IDX_0.field }}, {{ IDX_1.field }})
 # - Supports Liquid interpolation of custom fields ({{ api_key }}) and globals ({{ trmnl.user.first_name }})
 # - Quick test endpoint: https://trmnl.com/custom_plugin_example_data.json
 polling_url: "https://trmnl.com/custom_plugin_example_data.json"
 
-# HTTP Method for Polling: GET | POST
-polling_verb: GET
+# HTTP Method for Polling: get | post
+polling_verb: get
 
 # Polling Headers (optional)
 # One header per line as `Name: Value` or `name=value`.
@@ -61,9 +71,22 @@ polling_body: ""
 static_data: '{"has_data": true, "title": "Example Value", "value": 42, "status": "success"}'
 
 # ============================================================================
+# Serverless Transform & OAuth2 (optional)
+# ============================================================================
+# Explicit serverless transform language (`python` | `node` | `ruby` | `php`); inferred from src/transform.*
+# serverless_language: python
+#
+# OAuth2 provider settings (beta — round-trips with `trmnlp push`/`pull`; keep client secrets in env vars):
+# oauth_enabled: "true"
+# oauth_authorize_url: https://provider.example.com/oauth/authorize
+# oauth_token_url: https://provider.example.com/oauth/token
+# oauth_scopes: "read:user"
+# oauth_pkce_enabled: "true"
+
+# ============================================================================
 # Display Options (quotes around 'no' / 'yes' are required in YAML!)
 # ============================================================================
-# Remove Bleed Margin (removes the default 5-10px screen padding for edge-to-edge images)
+# Remove Bleed Margin (removes the default screen padding for edge-to-edge layouts)
 no_screen_padding: 'no'
 
 # Dark Mode ('yes' inverts screen colors; note: active Framework v3 themes override dark_mode)
@@ -73,6 +96,7 @@ dark_mode: 'no'
 # Custom Plugin Form Fields (optional)
 # ============================================================================
 # Accessed in templates via: {{ trmnl.plugin_settings.custom_fields_values.keyname }}
+# (Note the plural `custom_fields_values` — `custom_field_values` is always empty!)
 # Accessed in polling_url / polling_headers / polling_body via: {{ keyname }}
 # Full reference and additional examples in `custom-fields.yml`
 custom_fields:
@@ -109,10 +133,10 @@ custom_fields:
   # - keyname: data_source
   #   field_type: select
   #   name: Data Source
-  #   description: Select which data source to display (values are stored lowercase)
+  #   description: Select which data source to display
   #   options:
-  #     - Source A
-  #     - Source B
-  #     - Source C
+  #     - Source A: source_a
+  #     - Source B: source_b
+  #     - Source C: source_c
   #   default: source_a
   #   optional: true

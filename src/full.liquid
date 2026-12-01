@@ -3,7 +3,7 @@
   FULL.LIQUID - Full-screen Layout Template (800x480 OG / 1040x780 X)
   ============================================================================
   Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Usable Content Height: ~320px (with title_bar)
+  Usable Content Height: ~320px on OG (with title_bar)
 
   Best For:
   - Detailed dashboard displays with hero metrics + supporting items
@@ -14,29 +14,30 @@
   - Do NOT wrap in `<div class="view">` (platform provides Screen and View)
   - `<div class="layout">` and `<div class="title_bar">` are siblings
   - Zero inline `style="..."` attributes and zero emojis (ePaper safe)
+  - Scales cleanly from TRMNL OG to TRMNL X via `md:` / `lg:` prefixes
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col gap--space-between">
+<div class="layout layout--col gap--medium">
   {% if has_data %}
 
   {% comment %} Top Hero Section: Primary Value + Status Badge {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall stretch text--center">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center">
     {% render "status_badge", status: status, message: status_label %}
     <span class="value value--xxlarge md:value--xxxlarge lg:value--giga value--tnums" data-fit-value="true">
       {{ value | default: "42" }}
     </span>
-    <span class="title title--base lg:title--large">
+    <span class="title title--base lg:title--xlarge">
       {{ title | default: "Example Value" }}
     </span>
     {% if status_description %}
-    <span class="description" data-clamp="2">
+    <span class="description lg:description--large" data-clamp="2">
       {{ status_description }}
     </span>
     {% endif %}
   </div>
 
-  {% if show_details != false and show_details != "false" %}
+  {% if show_details %}
   {% comment %} Visual separator using Framework divider component {% endcomment %}
   <div class="divider"></div>
 
