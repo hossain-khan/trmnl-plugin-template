@@ -21,8 +21,8 @@
     - Left 5 columns: Hero metric
     - Right 7 columns: 3 side-by-side detail items
   {% endcomment %}
-  <div class="grid gap--medium w--full">
-    <div class="col--span-5 flex flex--col flex--center-y gap--xsmall">
+  <div class="grid lg:portrait:grid--cols-1 gap--medium w--full">
+    <div class="col--span-5 flex flex--col flex--center-y gap--xsmall w--full">
       <span class="value value--large md:value--xlarge lg:value--xxxlarge value--tnums" data-fit-value="true">
         {{ value | default: "42" }}
       </span>

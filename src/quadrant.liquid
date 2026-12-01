@@ -17,11 +17,11 @@
 <div class="layout layout--col layout--center gap--xsmall lg:gap--small">
   {% if has_data %}
 
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center w--full">
     <span class="value value--large md:value--xlarge lg:value--xxxlarge value--tnums" data-fit-value="true">
       {{ value | default: "42" }}
     </span>
-    <span class="label lg:label--large">
+    <span class="label lg:label--large" data-clamp="1" data-clamp-lg="2">
       {{ title | default: "Quick Stats" }}
     </span>
   </div>

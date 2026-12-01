@@ -77,7 +77,7 @@
 <div class="flex flex--col flex--center gap--medium h--full text--center">
   <span class="label label--large label--inverted">SETUP REQUIRED</span>
   <span class="title title--large lg:title--xlarge">Configuration Needed</span>
-  <span class="description lg:description--large" data-clamp="2">
+  <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
     {{ message | default: "Please configure this plugin with your API key and settings in the TRMNL dashboard." }}
   </span>
 </div>
@@ -119,9 +119,9 @@
   <div class="meta">
     {% if index %}<span class="index">{{ index }}</span>{% endif %}
   </div>
-  <div class="content">
+  <div class="content w--full">
     <span class="value value--base md:value--large lg:value--xlarge value--tnums" data-fit-value="true">{{ value | default: "—" }}</span>
-    <span class="label lg:label--large">{{ label }}</span>
+    <span class="label lg:label--large" data-clamp="1" data-clamp-lg="2" data-clamp-lg-portrait="3">{{ label }}</span>
   </div>
 </div>
 {% endtemplate %}
