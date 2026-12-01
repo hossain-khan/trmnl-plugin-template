@@ -71,18 +71,20 @@ RSpec.describe 'Example Plugin' do
 
       %w[amazon_kindle_2024 og_png v2].each do |device|
         %w[landscape portrait].each do |orientation|
-          it "renders full text without truncation on #{device} (#{orientation})" do
-            screen = trmnl.render(
-              view: 'full',
-              device:,
-              orientation:,
-              mocks: worst_case_mocks,
-              custom_fields:
-            )
-            expect(screen.text.gsub(/\s+/, ' ')).to include(normalized_title)
-            expect(screen).to have_no_cut_text
-            expect(screen).to have_no_overflow
-            expect(screen).to have_no_problems
+          %w[full half_horizontal half_vertical quadrant].each do |view|
+            it "renders full text without truncation on #{device} (#{orientation}, #{view})" do
+              screen = trmnl.render(
+                view:,
+                device:,
+                orientation:,
+                mocks: worst_case_mocks,
+                custom_fields:
+              )
+              expect(screen.text.gsub(/\s+/, ' ')).to include(normalized_title)
+              expect(screen).to have_no_cut_text
+              expect(screen).to have_no_overflow
+              expect(screen).to have_no_problems
+            end
           end
         end
       end
