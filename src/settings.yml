@@ -104,7 +104,8 @@ custom_fields:
     name: About This Plugin
     field_type: author_bio
     category: productivity,utilities
-    description: A starter template plugin built on TRMNL Framework 3.4.
+    # Include clear usage and recommended refresh/scheduling tips for Marketplace users.
+    description: A starter template plugin built on TRMNL Framework 3.4. Works best with a 15-minute or 1-hour refresh interval.
     github_url: https://github.com/hossain-khan/trmnl-plugin-template
     learn_more_url: https://help.trmnl.com/en/articles/9510536-private-plugins
 

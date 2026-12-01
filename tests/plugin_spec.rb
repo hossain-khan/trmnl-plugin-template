@@ -55,6 +55,70 @@ RSpec.describe 'Example Plugin' do
       expect(screen).not_to have_text('Metric 1')
       expect(screen).to have_no_overflow
     end
+
+    # trmy flags CSS `...` truncation from `data-clamp`, which `have_no_cut_text` alone does not catch.
+    # Test the longest realistic string across devices and orientations to verify full text visibility.
+    context 'with worst-case long strings across devices and orientations' do
+      let(:long_title) { 'Quarterly   Infrastructure   Summary' }
+      let(:normalized_title) { long_title.gsub(/\s+/, ' ') }
+      let(:worst_case_mocks) do
+        {
+          'https://trmnl.com/custom_plugin_example_data.json' => {
+            json: sample_data.merge('title' => long_title)
+          }
+        }
+      end
+
+      %w[amazon_kindle_2024 og_png v2].each do |device|
+        %w[landscape portrait].each do |orientation|
+          %w[full half_horizontal half_vertical quadrant].each do |view|
+            it "renders full text without truncation on #{device} (#{orientation}, #{view})" do
+              screen = trmnl.render(
+                view:,
+                device:,
+                orientation:,
+                mocks: worst_case_mocks,
+                custom_fields:
+              )
+              expect(screen.text.gsub(/\s+/, ' ')).to include(normalized_title)
+              expect(screen).to have_no_cut_text
+              expect(screen).to have_no_overflow
+              expect(screen).to have_no_problems
+            end
+          end
+        end
+      end
+    end
+
+    # Parameterize across plugin states/modes on both OG and TRMNL X across all 4 views
+    # rather than testing only the single default seed.
+    context 'across state variations on OG and TRMNL X' do
+      [
+        { status: 'success', status_label: 'Online' },
+        { status: 'warning', status_label: 'Degraded' },
+        { status: 'error', status_label: 'Offline' }
+      ].each do |variant|
+        %w[og_png v2].each do |device|
+          %w[full half_horizontal half_vertical quadrant].each do |view|
+            it "renders #{variant[:status]} state on #{device} (#{view})" do
+              variant_mocks = {
+                'https://trmnl.com/custom_plugin_example_data.json' => {
+                  json: sample_data.merge(
+                    'status' => variant[:status],
+                    'status_label' => variant[:status_label]
+                  )
+                }
+              }
+              screen = trmnl.render(view:, device:, mocks: variant_mocks, custom_fields:)
+              expect(screen).to have_text('42')
+              expect(screen).to have_no_cut_text
+              expect(screen).to have_no_overflow
+              expect(screen).to have_no_problems
+            end
+          end
+        end
+      end
+    end
   end
 
   # Optional pixel-for-pixel visual regression snapshot:

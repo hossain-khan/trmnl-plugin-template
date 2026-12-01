@@ -31,6 +31,8 @@ trmnl-plugin-template/
 ├── tests/
 │   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
 └── assets/
+    ├── icon.svg                  # 512×512 marketplace icon source (SVG)
+    ├── icon.png                  # 512×512 marketplace icon (PNG)
     └── demo/                     # Sample JSON payload and rendered preview screenshots
 ```
 
@@ -51,15 +53,21 @@ Runs all 36 official TRMNL lint checks against `src/settings.yml`, custom field 
 Renders all 4 layouts (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Selenium WebDriver, runs `tests/plugin_spec.rb` (`it_behaves_like 'a publishable recipe'`, `have_no_overflow`, `have_no_problems`, `have_no_cut_text`, `have_ink`, dark mode, portrait, TRMNL OG & X, API failures, and boolean/select option screens), and writes:
 - `report/index.html` and `report/report.json`
 - `report/og-vs-x.png` and `report/og-vs-x-<view>.png` (side-by-side OG vs. TRMNL X scaling comparisons)
+- `report/images/` (individual device/orientation renders, including `v2` portrait)
 
 ### Step 3: Build Screenshots & Visually Inspect (`trmnlp build --png`)
 ```bash
 ./bin/trmnlp build --png
 ```
-Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical.png`, and `_build/quadrant.png` (plus `.html` files). You can also pass `--width`, `--height`, and `--palette <id>` (e.g. `color-4bwry`, `color-6a`, `gray-4`) to test specific devices and color panels. Open and inspect both `_build/*.png` and `report/og-vs-x*.png` using your vision/file-reading tool to verify:
-- Zero text clipping, overlap, or overflow across all 4 view sizes and both OG & TRMNL X
+Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical.png`, and `_build/quadrant.png` (plus `.html` files). You can also pass `--width`, `--height`, and `--palette <id>` (e.g. `color-4bwry`, `color-6a`, `gray-4`) to test specific devices and color panels. Open and inspect `_build/*.png`, `report/og-vs-x*.png`, and **`v2` portrait renders in `report/images/`** using your vision/file-reading tool before submitting to `trmy` to verify:
+- Zero text clipping, overlap, `...` clamping truncation, or wasted vertical whitespace across all 4 view sizes, OG, TRMNL X landscape, and TRMNL X portrait
 - Proper visual hierarchy, scaling (`md:` / `lg:` steps), and whitespace balance
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)
+
+### Step 4: Pre-`trmy` & Marketplace Submission Checklist
+- **TRMNL X Portrait & Clamping**: Stack multi-column grids with `lg:portrait:grid--cols-1`, use responsive `data-clamp-lg` / `data-clamp-lg-portrait`, and pair `data-fit-value="true"` with `w--full` on its parent container.
+- **Worst-Case & Matrix Tests**: Verify `tests/plugin_spec.rb` tests worst-case long strings across `amazon_kindle_2024`, `og_png`, and `v2` (both `landscape` and `portrait`) with `have_text(...)` (normalizing HTML whitespace via `.gsub(/\s+/, ' ')`) and parameterizes state/mode variations across all 4 views.
+- **Marketplace Assets & Bio**: Ensure `512×512` `assets/icon.svg` + `assets/icon.png` are present and `author_bio.description` in `src/settings.yml` includes clear usage and scheduling/refresh tips.
 
 ## 4. Non-Negotiable TRMNL Framework 3.4 Rules
 

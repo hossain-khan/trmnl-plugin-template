@@ -17,7 +17,7 @@
   {% if has_data %}
 
   {% comment %} Primary content area - stacked vertically {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full">
     {% render "status_badge", status: status, message: status_label %}
     <span class="value value--xlarge md:value--xxlarge lg:value--mega value--tnums" data-fit-value="true">
       {{ value | default: "42" }}
@@ -25,7 +25,7 @@
     <span class="title title--small md:title--base lg:title--large">
       {{ title | default: "Example Value" }}
     </span>
-    <span class="description lg:description--large" data-clamp="2">
+    <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
       {{ status_description | default: "Everything is configured and running." }}
     </span>
   </div>
@@ -37,21 +37,21 @@
   <div class="grid grid--cols-3 gap--xsmall lg:gap--small">
     <div class="item">
       <div class="meta"></div>
-      <div class="content">
+      <div class="content w--full">
         <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_1 | default: "—" }}</span>
         <span class="label label--small lg:label--base">M1</span>
       </div>
     </div>
     <div class="item">
       <div class="meta"></div>
-      <div class="content">
+      <div class="content w--full">
         <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_2 | default: "—" }}</span>
         <span class="label label--small lg:label--base">M2</span>
       </div>
     </div>
     <div class="item">
       <div class="meta"></div>
-      <div class="content">
+      <div class="content w--full">
         <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_3 | default: "—" }}</span>
         <span class="label label--small lg:label--base">M3</span>
       </div>

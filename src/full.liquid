@@ -22,7 +22,7 @@
   {% if has_data %}
 
   {% comment %} Top Hero Section: Primary Value + Status Badge {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full">
     {% render "status_badge", status: status, message: status_label %}
     <span class="value value--xxlarge md:value--xxxlarge lg:value--giga value--tnums" data-fit-value="true">
       {{ value | default: "42" }}
@@ -31,7 +31,7 @@
       {{ title | default: "Example Value" }}
     </span>
     {% if status_description %}
-    <span class="description lg:description--large" data-clamp="2">
+    <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
       {{ status_description }}
     </span>
     {% endif %}
@@ -41,8 +41,8 @@
   {% comment %} Visual separator using Framework divider component {% endcomment %}
   <div class="divider"></div>
 
-  {% comment %} Bottom Supporting Metrics using 3-Column Grid and `.item` pattern {% endcomment %}
-  <div class="grid grid--cols-3 gap--medium">
+  {% comment %} Bottom Supporting Metrics using 3-Column Grid (stacks on X portrait) and `.item` pattern {% endcomment %}
+  <div class="grid grid--cols-3 lg:portrait:grid--cols-1 gap--medium">
     {% render "metric_item", value: detail_1, label: "Metric 1", index: "1" %}
     {% render "metric_item", value: detail_2, label: "Metric 2", index: "2" %}
     {% render "metric_item", value: detail_3, label: "Metric 3", index: "3" %}
