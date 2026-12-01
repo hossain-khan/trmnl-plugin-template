@@ -1,7 +1,7 @@
 {
   "name": "trmnl-plugin-template",
-  "version": "1.2.0",
-  "description": "A production-ready template for creating TRMNL plugins with local preview, testing, and AI agent skills",
+  "version": "1.3.0",
+  "description": "A production-ready template for creating TRMNL plugins with Framework 3.4, trmnlp local preview & testing, and AI agent skills",
   "keywords": [
     "trmnl",
     "trmnlp",
@@ -27,10 +27,11 @@
     "build": "./bin/trmnlp build --png",
     "lint": "./bin/trmnlp lint",
     "test": "./bin/trmnlp test --report report",
-    "validate": "./bin/trmnlp lint && ./bin/trmnlp test"
+    "validate": "./bin/trmnlp lint && ./bin/trmnlp test",
+    "push": "./bin/trmnlp push"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=18.0.0"
   },
   "devDependencies": {},
   "files": [

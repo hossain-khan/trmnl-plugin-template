@@ -4,7 +4,7 @@
   ============================================================================
   Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
   Mashup Slot: Left or right half of a 1Lx1R side-by-side mashup
-  Usable Content Height: ~368px (narrow 400px width, tall vertical column)
+  Usable Content Height: ~368px on OG (narrow 400px width, tall vertical column)
 
   View Adaptation Strategy (Section 15 of Template Guide):
   - Narrow width (400px), tall height (~368px).
@@ -13,49 +13,51 @@
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col gap--space-between">
+<div class="layout layout--col gap--small lg:gap--medium">
   {% if has_data %}
 
   {% comment %} Primary content area - stacked vertically {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall stretch text--center">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center">
     {% render "status_badge", status: status, message: status_label %}
-    <span class="value value--xlarge md:value--xxlarge value--tnums" data-fit-value="true">
+    <span class="value value--xlarge md:value--xxlarge lg:value--mega value--tnums" data-fit-value="true">
       {{ value | default: "42" }}
     </span>
-    <span class="title title--small md:title--base">
+    <span class="title title--small md:title--base lg:title--large">
       {{ title | default: "Example Value" }}
     </span>
-    <span class="description" data-clamp="2">
+    <span class="description lg:description--large" data-clamp="2">
       {{ status_description | default: "Everything is configured and running." }}
     </span>
   </div>
 
+  {% if show_details %}
   <div class="divider"></div>
 
   {% comment %} Compact 3-column summary row at the bottom of the column {% endcomment %}
-  <div class="grid grid--cols-3 gap--xsmall">
+  <div class="grid grid--cols-3 gap--xsmall lg:gap--small">
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        <span class="value value--xsmall value--tnums">{{ detail_1 | default: "—" }}</span>
-        <span class="label label--small">M1</span>
+        <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_1 | default: "—" }}</span>
+        <span class="label label--small lg:label--base">M1</span>
       </div>
     </div>
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        <span class="value value--xsmall value--tnums">{{ detail_2 | default: "—" }}</span>
-        <span class="label label--small">M2</span>
+        <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_2 | default: "—" }}</span>
+        <span class="label label--small lg:label--base">M2</span>
       </div>
     </div>
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        <span class="value value--xsmall value--tnums">{{ detail_3 | default: "—" }}</span>
-        <span class="label label--small">M3</span>
+        <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_3 | default: "—" }}</span>
+        <span class="label label--small lg:label--base">M3</span>
       </div>
     </div>
   </div>
+  {% endif %}
 
   {% else %}
     {% render "error_state", size: "half_vertical" %}

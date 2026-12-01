@@ -4,7 +4,7 @@
   ============================================================================
   Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
   Mashup Slot: One quarter of a 2x2 mashup (or cell in a 3x3 fluid mashup)
-  Usable Content Height: ~144px (400px wide)
+  Usable Content Height: ~144px on OG (400px wide)
 
   View Adaptation Strategy (Section 15 of Template Guide):
   - Pick the ONE most important metric and display it clearly.
@@ -14,14 +14,14 @@
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col layout--center gap--xsmall">
+<div class="layout layout--col layout--center gap--xsmall lg:gap--small">
   {% if has_data %}
 
-  <div class="flex flex--col flex--center gap--xsmall text--center">
-    <span class="value value--large md:value--xlarge lg:value--xxlarge value--tnums" data-fit-value="true">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center">
+    <span class="value value--large md:value--xlarge lg:value--xxxlarge value--tnums" data-fit-value="true">
       {{ value | default: "42" }}
     </span>
-    <span class="label">
+    <span class="label lg:label--large">
       {{ title | default: "Quick Stats" }}
     </span>
   </div>

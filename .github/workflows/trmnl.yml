@@ -12,7 +12,7 @@ on:
         default: false
 
 env:
-  # The trmnlp image the tests run in. Pin a release (e.g. trmnl/trmnlp:v0.22.0) to keep runs repeatable.
+  # The trmnlp image the tests run in. Pin a release (e.g. trmnl/trmnlp:v0.35.0) to keep runs repeatable.
   TRMNLP_IMAGE: trmnl/trmnlp:latest
 
 jobs:
@@ -32,8 +32,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: trmnlp test
         run: >
-          docker run --rm --tmpfs /tmp --entrypoint /app/bin/trmnlp
-          -e CI=true -e GITHUB_STEP_SUMMARY=/summary.md
+          docker run --rm -e CI=true -e GITHUB_STEP_SUMMARY=/summary.md
           -v "$PWD":/plugin -v "$GITHUB_STEP_SUMMARY":/summary.md "$TRMNLP_IMAGE"
           test --report report ${{ inputs.update_snapshots && '--update' || '' }}
       - if: always()
@@ -46,3 +45,22 @@ jobs:
         with:
           name: snapshots
           path: tests/snapshots
+
+  # Uncomment to automatically deploy to TRMNL on pushes to `main`.
+  # Requires `id:` in `src/settings.yml` (set by `trmnlp clone` / `trmnlp pull`)
+  # and a `TRMNL_API_KEY` repository secret.
+  #
+  # push:
+  #   # Take `test` out of `needs` to push to TRMNL even when tests fail.
+  #   needs: [lint, test]
+  #   if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #     - uses: ruby/setup-ruby@v1
+  #       with:
+  #         ruby-version: "4.0"
+  #     - run: gem install trmnl_preview
+  #     - run: trmnlp push --force
+  #       env:
+  #         TRMNL_API_KEY: ${{ secrets.TRMNL_API_KEY }}

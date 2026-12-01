@@ -1,17 +1,41 @@
 # TRMNL Local Preview Configuration (.trmnlp.yml)
+# Local-only dev-server config — not uploaded to TRMNL (`framework_version` lives in src/settings.yml).
+# {{ env.VARIABLE }} interpolation is supported here for local secrets/API keys.
 # Docs: https://github.com/usetrmnl/trmnlp
 ---
-# Auto-reload browser when these files change during `bin/trmnlp serve`
+# Auto-reload browser when these files change during `./bin/trmnlp serve` (`watch: false` to disable)
 watch:
   - .trmnlp.yml
   - src
 
 # Values of custom fields (defined in src/settings.yml) for local preview:
 custom_fields:
-  show_details: true
+  show_details: "true"
   custom_title: "Example Plugin"
 
-# Override or inject merge variables for local preview (`bin/trmnlp serve` / `bin/trmnlp build`):
+# Optional IANA time zone injected into `trmnl.user`
+# time_zone: America/New_York
+
+# Serverless transforms run automatically when `src/transform.*` exists. Set to `disabled` to turn off.
+# transform_runtime: enabled
+
+# Optional rule IDs whose findings `trmnlp lint` should ignore
+# ignored_lint_rules:
+#   - no_opacity
+
+# Optional local overrides for external asset URLs during serve, test, and build --png
+# asset_overrides:
+#   https://example.com/logo.svg: assets/logo.svg
+
+# Optional `plugin_merge` local sibling plugin directories
+# merged_plugins:
+#   private_plugin_42: ../weather
+
+# Optional third-party plugin markup endpoint
+# third_party:
+#   plugin_markup_url: http://localhost:3000/markup
+
+# Override or inject merge variables for local preview (`./bin/trmnlp serve` / `./bin/trmnlp build`):
 variables:
   has_data: true
   title: "Example Value"

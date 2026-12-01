@@ -17,11 +17,11 @@ Everything you need to work on TRMNL. The references in this skill are **verbati
 
 ## Read first, in this order
 
-| # | Reference | What it covers | Lines |
-|---|---|---|---|
-| 1 | [`agent_prompt.md`](../../.claude/skills/trmnl/references/agent_prompt.md) | Core rules: data-first hard gate, mandatory workflows, view dimensions, layout system, image dithering, no-custom-styles, no-emojis, common mistakes. **This is also what TRMNL's MCP server ships as the connection-level instructions to every external client.** | 427 |
-| 2 | [`template_guide.md`](../../.claude/skills/trmnl/references/template_guide.md) | THE design system reference — every framework class, layout pattern, chart code, item component, custom-fields YAML schema. Bundled here so non-MCP users can read it offline; MCP-connected users can also fetch it via the design-system template-guide tool. | 2881 |
-| 3 | [`framework_v3_guide.md`](../../.claude/skills/trmnl/references/framework_v3_guide.md) | v3 supplement: chromatic palette, CSS variables, label variants. v3.0.3+ specific. | 230 |
+| # | Reference | What it covers |
+|---|---|---|
+| 1 | [`agent_prompt.md`](../../.claude/skills/trmnl/references/agent_prompt.md) | Core rules: data-first hard gate, mandatory workflows, view dimensions, layout system, image dithering, no-custom-styles, no-emojis, common mistakes. **This is also what TRMNL's MCP server ships as the connection-level instructions to every external client.** |
+| 2 | [`template_guide.md`](../../.claude/skills/trmnl/references/template_guide.md) | THE design system reference — every framework class, layout pattern, chart code, item component, custom-fields YAML schema. Bundled here so non-MCP users can read it offline; MCP-connected users can also fetch it via the design-system template-guide tool. |
+| 3 | [`framework_v3_guide.md`](../../.claude/skills/trmnl/references/framework_v3_guide.md) | v3 supplement: chromatic palette, CSS variables, label variants, `TRMNLCharts`, `TRMNLMaps`, `image--adaptive`. v3.0.3+ specific. |
 
 ## Local Autonomous Verification Loop (`bin/trmnlp`)
 
@@ -31,14 +31,14 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
    ```bash
    ./bin/trmnlp lint --format json
    ```
-   Validates `src/settings.yml`, custom fields, Liquid syntax, and Framework design rules.
-2. **Headless Browser Verification & Overflow Detection**:
+   Runs all 36 TRMNL lint checks validating `src/settings.yml`, custom fields, Liquid filters/syntax, Framework 3.4 classes/prefixes, and 100 KB upload limits.
+2. **Headless Browser Verification & Publishable Recipe Suite**:
    ```bash
    ./bin/trmnlp test --report report
    ```
-   Renders all 4 views (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Ferrum, checks `have_no_overflow` and `have_no_problems`, and writes PNG screenshots + `results.json` to `report/`.
-3. **Static HTML + 1-bit PNG Screenshot Generation**:
+   Renders all 4 views (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Selenium WebDriver, runs `it_behaves_like 'a publishable recipe'` (`have_no_problems`, `have_no_leaked_text`, `have_ink`, `have_no_cut_text`, `have_no_overlapping_text`, dark mode, portrait, TRMNL OG & X, API failures, option screens) plus custom `have_no_overflow` assertions, and writes `report/index.html`, `report/report.json`, and side-by-side `report/og-vs-x*.png` images.
+3. **Static HTML + Device-Accurate PNG Screenshot Generation**:
    ```bash
    ./bin/trmnlp build --png
    ```
-   Outputs rendered HTML (`_build/*.html`) and 800×480 1-bit PNG screenshots (`_build/*.png`) for visual inspection.
+   Outputs rendered HTML (`_build/*.html`) and PNG screenshots (`_build/*.png`) for visual inspection. Supports `--width`, `--height`, and `--palette <id>` for testing TRMNL X and color panels.
