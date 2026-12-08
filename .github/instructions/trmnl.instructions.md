@@ -42,3 +42,14 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
    ./bin/trmnlp build --png
    ```
    Outputs rendered HTML (`_build/*.html`) and PNG screenshots (`_build/*.png`) for visual inspection. Supports `--width`, `--height`, and `--palette <id>` for testing TRMNL X and color panels.
+4. **Visual Preview Gallery (`tests/LAYOUT_TESTS.md`)**:
+   ```bash
+   npm run layout:report
+   ```
+   Parses `report/report.json`, copies scenario screenshots into `tests/images/`, and generates `tests/LAYOUT_TESTS.md` with pass/fail summaries and Markdown image tables for PR review.
+
+## Layout Hardening Rules (Framework 3.4)
+
+- **Prevent Horizontal Blowout**: Pair `w--full w--max-full w--min-0` on flex/grid containers (`.item`, `.content`, `.flex`, `.grid`) and `data-fit-value="true"` spans.
+- **Step Down `value--*` for Long Text**: `data-fit-value` / `data-value-fit-max-height` constrains height, not single-word width; step down initial `value--*` sizes in Liquid when strings are long.
+- **Portrait Breakpoint Cascade**: Override `md:*` / `lg:*` with `md:portrait:*` and `lg:portrait:*` (and `portrait:grid--cols-1` for OG portrait), plus `data-clamp` on secondary cards.

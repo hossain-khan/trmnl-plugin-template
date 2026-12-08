@@ -65,8 +65,10 @@ Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)
 
 ### Step 4: Pre-`trmy` & Marketplace Submission Checklist
-- **TRMNL X Portrait & Clamping**: Stack multi-column grids with `lg:portrait:grid--cols-1`, use responsive `data-clamp-lg` / `data-clamp-lg-portrait`, and pair `data-fit-value="true"` with `w--full` on its parent container.
-- **Worst-Case & Matrix Tests**: Verify `tests/plugin_spec.rb` tests worst-case long strings across `amazon_kindle_2024`, `og_png`, and `v2` (both `landscape` and `portrait`) with `have_text(...)` (normalizing HTML whitespace via `.gsub(/\s+/, ' ')`) and parameterizes state/mode variations across all 4 views.
+- **Horizontal Blowout Prevention**: Add `w--full w--max-full w--min-0` on flex/grid containers (`.item`, `.content`, `.flex`) and `data-fit-value="true"` spans so long unbreakable words or dense metrics never push past container bounds.
+- **`data-fit-value` Height vs. Width**: `data-fit-value` / `data-value-fit-max-height` constrains height, not single-word width — step down initial `value--*` sizes in Liquid (e.g. based on string length) when long words or multi-digit values appear.
+- **Portrait Breakpoint Cascade**: Stack multi-column grids across both OG and TRMNL X portrait using `portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1`, use `md:portrait:*` / `lg:portrait:*` when overriding `md:*` / `lg:*`, and add `data-clamp` + responsive `value--*` sizes on secondary cards.
+- **Data-Variation Matrix & Visual Gallery**: Keep `tests/plugin_spec.rb` testing empty, minimal, long-text/unbreakable-word, dense, and toggled-field scenarios across `og_png` and `v2` (`landscape` + `portrait`, all 4 views) alongside `amazon_kindle_2024` baseline checks. After `./bin/trmnlp test --report report`, run `npm run layout:report` (`node scripts/generate-layout-tests-md.js`) to regenerate `tests/LAYOUT_TESTS.md` and `tests/images/` for PR visual diffs.
 - **Marketplace Assets & Bio**: Ensure `512×512` `assets/icon.svg` + `assets/icon.png` are present and `author_bio.description` in `src/settings.yml` includes clear usage and scheduling/refresh tips.
 
 ## 4. Non-Negotiable TRMNL Framework 3.4 Rules

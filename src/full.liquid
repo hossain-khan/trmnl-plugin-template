@@ -20,12 +20,14 @@
 
 <div class="layout layout--col gap--medium">
   {% if has_data %}
+  {% assign hero_val = value | default: "42" | append: "" %}
+  {% assign hero_len = hero_val | size %}
 
   {% comment %} Top Hero Section: Primary Value + Status Badge {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
     {% render "status_badge", status: status, message: status_label %}
-    <span class="value value--xxlarge md:value--xxxlarge lg:value--giga value--tnums" data-fit-value="true">
-      {{ value | default: "42" }}
+    <span class="value {% if hero_len > 10 %}value--base md:value--large lg:value--xlarge{% elsif hero_len > 5 %}value--large md:value--xlarge lg:value--xxxlarge{% else %}value--xxlarge md:value--xxxlarge lg:value--giga{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+      {{ hero_val }}
     </span>
     <span class="title title--base lg:title--xlarge">
       {{ title | default: "Example Value" }}
@@ -41,8 +43,8 @@
   {% comment %} Visual separator using Framework divider component {% endcomment %}
   <div class="divider"></div>
 
-  {% comment %} Bottom Supporting Metrics using 3-Column Grid (stacks on X portrait) and `.item` pattern {% endcomment %}
-  <div class="grid grid--cols-3 lg:portrait:grid--cols-1 gap--medium">
+  {% comment %} Bottom Supporting Metrics using 3-Column Grid (stacks on OG & X portrait) and `.item` pattern {% endcomment %}
+  <div class="grid grid--cols-3 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium w--full w--min-0">
     {% render "metric_item", value: detail_1, label: "Metric 1", index: "1" %}
     {% render "metric_item", value: detail_2, label: "Metric 2", index: "2" %}
     {% render "metric_item", value: detail_3, label: "Metric 3", index: "3" %}

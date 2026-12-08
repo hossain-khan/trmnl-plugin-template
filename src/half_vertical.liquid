@@ -15,12 +15,14 @@
 
 <div class="layout layout--col gap--small lg:gap--medium">
   {% if has_data %}
+  {% assign hero_val = value | default: "42" | append: "" %}
+  {% assign hero_len = hero_val | size %}
 
   {% comment %} Primary content area - stacked vertically {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full">
+  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
     {% render "status_badge", status: status, message: status_label %}
-    <span class="value value--xlarge md:value--xxlarge lg:value--mega value--tnums" data-fit-value="true">
-      {{ value | default: "42" }}
+    <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xxlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--xlarge md:value--xxlarge lg:value--mega{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+      {{ hero_val }}
     </span>
     <span class="title title--small md:title--base lg:title--large">
       {{ title | default: "Example Value" }}
@@ -33,26 +35,32 @@
   {% if show_details %}
   <div class="divider"></div>
 
-  {% comment %} Compact 3-column summary row at the bottom of the column {% endcomment %}
-  <div class="grid grid--cols-3 gap--xsmall lg:gap--small">
-    <div class="item">
+  {% comment %} Compact 3-column summary row at the bottom of the column (stacks on portrait) {% endcomment %}
+  {% assign d1_str = detail_1 | default: "—" | append: "" %}
+  {% assign d2_str = detail_2 | default: "—" | append: "" %}
+  {% assign d3_str = detail_3 | default: "—" | append: "" %}
+  {% assign d1_len = d1_str | size %}
+  {% assign d2_len = d2_str | size %}
+  {% assign d3_len = d3_str | size %}
+  <div class="grid grid--cols-3 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--xsmall lg:gap--small w--full w--min-0">
+    <div class="item w--min-0">
       <div class="meta"></div>
-      <div class="content w--full">
-        <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_1 | default: "—" }}</span>
+      <div class="content w--full w--max-full w--min-0">
+        <span class="value {% if d1_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d1_str }}</span>
         <span class="label label--small lg:label--base">M1</span>
       </div>
     </div>
-    <div class="item">
+    <div class="item w--min-0">
       <div class="meta"></div>
-      <div class="content w--full">
-        <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_2 | default: "—" }}</span>
+      <div class="content w--full w--max-full w--min-0">
+        <span class="value {% if d2_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d2_str }}</span>
         <span class="label label--small lg:label--base">M2</span>
       </div>
     </div>
-    <div class="item">
+    <div class="item w--min-0">
       <div class="meta"></div>
-      <div class="content w--full">
-        <span class="value value--xsmall lg:value--base value--tnums" data-fit-value="true">{{ detail_3 | default: "—" }}</span>
+      <div class="content w--full w--max-full w--min-0">
+        <span class="value {% if d3_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d3_str }}</span>
         <span class="label label--small lg:label--base">M3</span>
       </div>
     </div>

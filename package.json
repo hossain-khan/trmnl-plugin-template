@@ -27,6 +27,7 @@
     "build": "./bin/trmnlp build --png",
     "lint": "./bin/trmnlp lint",
     "test": "./bin/trmnlp test --report report",
+    "layout:report": "node scripts/generate-layout-tests-md.js",
     "validate": "./bin/trmnlp lint && ./bin/trmnlp test",
     "push": "./bin/trmnlp push"
   },
