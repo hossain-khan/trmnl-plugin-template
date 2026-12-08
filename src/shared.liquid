@@ -115,12 +115,14 @@
   - emphasize: (optional) Boolean to invert the item (`inverse` class in Framework 3.4)
 {% endcomment %}
 {% template metric_item %}
-<div class="item {% if emphasize %}inverse{% endif %}">
+{% assign val_str = value | default: "—" | append: "" %}
+{% assign val_len = val_str | size %}
+<div class="item w--min-0 {% if emphasize %}inverse{% endif %}">
   <div class="meta">
     {% if index %}<span class="index">{{ index }}</span>{% endif %}
   </div>
-  <div class="content w--full">
-    <span class="value value--base md:value--large lg:value--xlarge value--tnums" data-fit-value="true">{{ value | default: "—" }}</span>
+  <div class="content w--full w--max-full w--min-0">
+    <span class="value {% if val_len > 8 %}value--xxsmall md:value--xsmall lg:value--small{% elsif val_len > 4 %}value--xsmall md:value--small lg:value--base{% else %}value--base md:value--large lg:value--xlarge{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ val_str }}</span>
     <span class="label lg:label--large" data-clamp="1" data-clamp-lg="2" data-clamp-lg-portrait="3">{{ label }}</span>
   </div>
 </div>

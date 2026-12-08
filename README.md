@@ -35,7 +35,8 @@ A complete, production-ready starter template for building custom Private Plugin
 4. **Lint, Test, and Render Screenshots Locally**:
    ```bash
    ./bin/trmnlp lint                  # Run all 36 official TRMNL static lint checks
-   ./bin/trmnlp test --report report  # Headless Firefox RSpec tests (OG & X, portrait, dark mode, cut text, blank check, API errors)
+   ./bin/trmnlp test --report report  # Headless Firefox RSpec tests (OG & X, portrait, dark mode, data-variation scenarios)
+   npm run layout:report              # Generate tests/LAYOUT_TESTS.md visual preview gallery & tests/images/
    ./bin/trmnlp build --png           # Render static HTML + palette-accurate PNG screenshots into _build/
    ```
 
