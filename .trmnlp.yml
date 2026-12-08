@@ -11,7 +11,7 @@ watch:
 # Values of custom fields (defined in src/settings.yml) for local preview:
 custom_fields:
   show_details: "true"
-  custom_title: "Example Plugin"
+  custom_title: "Devel TRMNL"
 
 # Optional IANA time zone injected into `trmnl.user`
 # time_zone: America/New_York
@@ -49,4 +49,4 @@ variables:
   detail_3: "75"
   trmnl:
     plugin_settings:
-      instance_name: "Example Plugin"
+      instance_name: "Devel TRMNL"

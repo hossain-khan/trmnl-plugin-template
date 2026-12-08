@@ -34,7 +34,7 @@
 {% else %}
   {% assign show_details = true %}
 {% endif %}
-{% assign resolved_title = custom_title | default: trmnl.plugin_settings.instance_name | default: title | default: "Example Plugin" %}
+{% assign resolved_title = custom_title | default: trmnl.plugin_settings.instance_name | default: title | default: "Devel TRMNL" %}
 
 {% comment %}
   Compute localized timestamp in the user's local timezone using `trmnl.user.utc_offset`
@@ -196,7 +196,7 @@
 {% template title_bar %}
 <div class="title_bar">
   <img class="image image--adaptive" src="{{ icon | default: 'https://trmnl.com/images/plugins/trmnl--render.svg' }}" alt="{{ title | default: 'Plugin' }}">
-  <span class="title">{{ title | default: "Example Plugin" }}</span>
+  <span class="title">{{ title | default: "Devel TRMNL" }}</span>
   {% if instance and instance != "" %}
   <span class="instance">{{ instance }}</span>
   {% endif %}

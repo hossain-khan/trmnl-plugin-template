@@ -129,9 +129,9 @@ Follows the official [Importing & Exporting Private Plugins](https://help.trmnl.
 name: Example Plugin
 description: Template plugin for TRMNL devices
 framework_version: latest          # "latest" tracks newest Framework 3.4.x release, or pin e.g. "3.4.7"
-strategy: polling                  # polling | webhook | plugin_merge | static | async_polling | none
+strategy: static                   # static (out-of-the-box demo) | polling | webhook | plugin_merge | async_polling | none
 refresh_interval: 15               # minutes: 15 | 30 | 60 | 180 | 360 | 720 | 1440
-polling_url: "https://trmnl.com/custom_plugin_example_data.json"
+polling_url: "https://trmnl.com/custom_plugin_example_data.json" # used when strategy: polling
 polling_verb: get                  # get | post
 polling_headers: ""                # Name: Value or name=value (one per line; supports {{ field }} interpolation)
 polling_body: ""                   # Optional JSON payload for POST requests

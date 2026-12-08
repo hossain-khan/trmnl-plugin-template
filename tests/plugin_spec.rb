@@ -4,7 +4,7 @@ require 'json'
 
 # This plugin's tests, run with `./bin/trmnlp test` (add `--report report` for a page of every screen it drew).
 # Docs: https://github.com/usetrmnl/trmnlp/blob/main/docs/testing.md
-RSpec.describe 'Example Plugin' do
+RSpec.describe 'Devel TRMNL' do
   let(:sample_data) do
     JSON.parse(File.read(File.expand_path('../assets/demo/sample-data.json', __dir__)))
   end
@@ -23,7 +23,7 @@ RSpec.describe 'Example Plugin' do
   let(:custom_fields) do
     {
       'show_details' => 'true',
-      'custom_title' => 'Example Plugin'
+      'custom_title' => 'Devel TRMNL'
     }
   end
 
@@ -61,13 +61,7 @@ RSpec.describe 'Example Plugin' do
     context 'with worst-case long strings across devices and orientations' do
       let(:long_title) { 'Quarterly   Infrastructure   Summary' }
       let(:normalized_title) { long_title.gsub(/\s+/, ' ') }
-      let(:worst_case_mocks) do
-        {
-          'https://trmnl.com/custom_plugin_example_data.json' => {
-            json: sample_data.merge('title' => long_title)
-          }
-        }
-      end
+      let(:worst_case_variables) { sample_data.merge('title' => long_title) }
 
       %w[amazon_kindle_2024 og_png v2].each do |device|
         %w[landscape portrait].each do |orientation|
@@ -77,7 +71,7 @@ RSpec.describe 'Example Plugin' do
                 view:,
                 device:,
                 orientation:,
-                mocks: worst_case_mocks,
+                variables: worst_case_variables,
                 custom_fields:
               )
               expect(screen.text.gsub(/\s+/, ' ')).to include(normalized_title)
@@ -101,15 +95,11 @@ RSpec.describe 'Example Plugin' do
         %w[og_png v2].each do |device|
           %w[full half_horizontal half_vertical quadrant].each do |view|
             it "renders #{variant[:status]} state on #{device} (#{view})" do
-              variant_mocks = {
-                'https://trmnl.com/custom_plugin_example_data.json' => {
-                  json: sample_data.merge(
-                    'status' => variant[:status],
-                    'status_label' => variant[:status_label]
-                  )
-                }
-              }
-              screen = trmnl.render(view:, device:, mocks: variant_mocks, custom_fields:)
+              variant_variables = sample_data.merge(
+                'status' => variant[:status],
+                'status_label' => variant[:status_label]
+              )
+              screen = trmnl.render(view:, device:, variables: variant_variables, custom_fields:)
               expect(screen).to have_text('42')
               expect(screen).to have_no_cut_text
               expect(screen).to have_no_overflow
@@ -223,16 +213,11 @@ RSpec.describe 'Example Plugin' do
           %w[landscape portrait].each do |orientation|
             %w[full half_horizontal half_vertical quadrant].each do |view|
               it "renders on #{device} (#{orientation}, #{view})" do
-                scenario_mocks = {
-                  'https://trmnl.com/custom_plugin_example_data.json' => {
-                    json: sample_data.merge(scenario[:payload])
-                  }
-                }
                 screen = trmnl.render(
                   view:,
                   device:,
                   orientation:,
-                  mocks: scenario_mocks,
+                  variables: sample_data.merge(scenario[:payload]),
                   custom_fields: custom_fields.merge(scenario[:fields])
                 )
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
