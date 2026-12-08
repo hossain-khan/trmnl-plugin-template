@@ -78,7 +78,8 @@
 - keyname: about
   name: About This Plugin
   field_type: author_bio
-  category: productivity,utilities
+  # Approved categories: https://trmnl.com/api/categories (invalid entries return HTTP 422 on push)
+  category: productivity
   description: >-
     A template plugin for TRMNL ePaper devices built with TRMNL Framework 3.4.
   github_url: https://github.com/hossain-khan/trmnl-plugin-template
