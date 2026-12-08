@@ -38,6 +38,7 @@ A complete, production-ready starter template for building custom Private Plugin
    ./bin/trmnlp test --report report  # Headless Firefox RSpec tests (OG & X, portrait, dark mode, data-variation scenarios)
    npm run layout:report              # Generate tests/LAYOUT_TESTS.md visual preview gallery & tests/images/
    ./bin/trmnlp build --png           # Render static HTML + palette-accurate PNG screenshots into _build/
+   npm run build:color                # Render 4-color BWRY (color-4bwry) PNG screenshots into _build/
    ```
 
 5. **Push to TRMNL** (optional):
