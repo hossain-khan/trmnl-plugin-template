@@ -202,3 +202,56 @@
   {% endif %}
 </div>
 {% endtemplate %}
+
+{% comment %}
+  ============================================================================
+  OPTIONAL STARTER PARTIALS (Framework 3.4 Best Practices)
+  ============================================================================
+  Ready-to-use components following TRMNL's official production guidelines:
+  1. `smart_list`: Single `.column` inside `.columns` with `data-overflow-max-cols`
+     so the overflow engine auto-distributes items (never hand-split `.column`s).
+  2. `dithered_image`: Content images MUST include `image-dither` for ePaper.
+  3. Charts: Always build inside `TRMNLCharts.watch()`, use `TRMNLCharts.options()`
+     + `TRMNLCharts.series()` (no hex colors), `TRMNLPaint.px()` for sizes, and
+     `append_random` for unique DOM IDs.
+{% endcomment %}
+{% template smart_list %}
+<div class="columns" data-overflow-max-cols="{{ max_cols | default: 3 }}">
+  <div class="column">
+    {% for entry in items %}
+    <div class="item w--min-0">
+      <div class="meta">
+        <span class="index">{{ forloop.index }}</span>
+      </div>
+      <div class="content w--full w--max-full w--min-0">
+        <span class="title title--small" data-clamp="1">{{ entry.title | default: entry }}</span>
+        {% if entry.subtitle %}
+        <span class="description" data-clamp="1">{{ entry.subtitle }}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endtemplate %}
+
+{% template dithered_image %}
+<img class="image image-dither {{ extra_class }}" src="{{ src }}" alt="{{ alt | default: '' }}">
+{% endtemplate %}
+
+{% comment %}
+  Chart Starter (uncomment in a view template when displaying Highcharts):
+  {% assign chart_id = "chart-" | append_random %}
+  <div id="{{ chart_id }}" class="w--full h--full"></div>
+  <script>
+    TRMNLCharts.watch(function() {
+      const el = document.getElementById("{{ chart_id }}");
+      if (!el) return;
+      Highcharts.chart(el, TRMNLCharts.merge(TRMNLCharts.options(el), {
+        chart: { type: "line", animation: false, height: TRMNLPaint.px(180, { el: el }) },
+        plotOptions: { series: { animation: false } },
+        series: TRMNLCharts.series([{ name: "Metric", data: {{ chart_data | json }} }])
+      }));
+    });
+  </script>
+{% endcomment %}
