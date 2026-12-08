@@ -18,30 +18,53 @@ env:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    env:
+      GEM_HOME: /tmp/trmnlp-gems
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "4.0"
-      - run: gem install trmnl_preview
-      - run: trmnlp lint
+      - uses: actions/cache@v6
+        id: gem-cache
+        with:
+          path: /tmp/trmnlp-gems
+          key: trmnlp-gem-${{ runner.os }}-ruby-4.0-${{ hashFiles('.github/workflows/trmnl.yml') }}
+      - run: |
+          export PATH="/tmp/trmnlp-gems/bin:$PATH"
+          gem list -i trmnl_preview || gem install --no-document trmnl_preview
+          trmnlp lint
 
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        id: docker-cache
+        with:
+          path: /tmp/trmnlp-docker
+          key: trmnlp-docker-${{ runner.os }}-${{ env.TRMNLP_IMAGE }}-${{ hashFiles('.github/workflows/trmnl.yml') }}
+      - name: Load or pull trmnlp Docker image
+        run: |
+          if [ -f /tmp/trmnlp-docker/image.tar ]; then
+            docker load -i /tmp/trmnlp-docker/image.tar
+          else
+            docker pull "$TRMNLP_IMAGE"
+            mkdir -p /tmp/trmnlp-docker
+            docker save "$TRMNLP_IMAGE" -o /tmp/trmnlp-docker/image.tar
+          fi
       - name: trmnlp test
         run: >
           docker run --rm -e CI=true -e GITHUB_STEP_SUMMARY=/summary.md
           -v "$PWD":/plugin -v "$GITHUB_STEP_SUMMARY":/summary.md "$TRMNLP_IMAGE"
           test --report report ${{ inputs.update_snapshots && '--update' || '' }}
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trmnlp-report
           path: report
       - if: ${{ inputs.update_snapshots }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: snapshots
           path: tests/snapshots

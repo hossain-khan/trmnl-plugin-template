@@ -215,9 +215,11 @@ RSpec.describe 'Example Plugin' do
       }
     ]
 
+    targets = %w[og_png og_bwry v2]
+
     scenarios.each do |scenario|
       context "[#{scenario[:id]}] #{scenario[:label]}" do
-        %w[og_png v2].each do |device|
+        targets.each do |device|
           %w[landscape portrait].each do |orientation|
             %w[full half_horizontal half_vertical quadrant].each do |view|
               it "renders on #{device} (#{orientation}, #{view})" do
