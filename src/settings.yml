@@ -13,7 +13,7 @@
 # ============================================================================
 ---
 # Plugin Name (<= 50 chars, starts with a capital letter; checked by `trmnlp lint`)
-name: Example Plugin
+name: Devel TRMNL
 
 # Optional one-line summary (<= 35 chars; checked by `trmnlp lint`, shown by `trmnlp list`)
 description: Template plugin for TRMNL devices
@@ -37,7 +37,9 @@ framework_version: latest
 # - static:        Hardcoded JSON string in `static_data`
 # - async_polling: Server responds HTTP 202 immediately, then POSTs to {{ callback_url }} within 15m
 # - none:          No external data (uses `trmnl.*` globals or client-side JS only)
-strategy: polling
+# Defaulting to `static` so the starter renders immediately on TRMNL out of the box.
+# Switch to `polling` once you have a live JSON/RSS/XML endpoint (configure `polling_url` below).
+strategy: static
 
 # Refresh Interval / Fastest Refresh Rate (in minutes)
 # Standard options: 15 | 30 | 60 | 180 | 360 | 720 | 1440 (5m available with TRMNL+)
@@ -68,7 +70,7 @@ polling_body: ""
 # ============================================================================
 # Static Strategy Configuration (used when strategy is 'static')
 # ============================================================================
-static_data: '{"has_data": true, "title": "Example Value", "value": 42, "status": "success"}'
+static_data: '{"has_data": true, "title": "Example Value", "value": 42, "status": "success", "status_label": "Online", "status_description": "All systems operational and reporting on schedule.", "metadata": "Updated 2m ago", "detail_1": "100", "detail_2": "50", "detail_3": "75"}'
 
 # ============================================================================
 # Serverless Transform & OAuth2 (optional)
@@ -121,7 +123,7 @@ custom_fields:
     field_type: string
     name: Custom Plugin Title
     description: Leave blank to use the plugin instance name
-    placeholder: Example Plugin
+    placeholder: Devel TRMNL
     optional: true
 
   # Example additional fields (uncomment and reference in polling_url / shared.liquid):
