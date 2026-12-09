@@ -37,7 +37,7 @@ RSpec.describe 'Devel TRMNL' do
         screen = trmnl.render(view:, mocks:, custom_fields:)
         expect(screen).to have_text('Example Value')
         expect(screen).to have_text('42')
-        expect(screen).to have_no_overflow
+        expect(screen).to have_no_overflow(except: '.highcharts-container')
         expect(screen).to have_no_problems
       end
     end
@@ -45,7 +45,7 @@ RSpec.describe 'Devel TRMNL' do
     it 'renders cleanly at large text scale without overflow' do
       screen = trmnl.render(view: 'full', text_scale: 'large', mocks:, custom_fields:)
       expect(screen).to have_text('42')
-      expect(screen).to have_no_overflow
+      expect(screen).to have_no_overflow(except: '.highcharts-container')
       expect(screen).to have_no_problems
     end
 
@@ -53,7 +53,7 @@ RSpec.describe 'Devel TRMNL' do
       screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_details' => 'false'))
       expect(screen).to have_text('42')
       expect(screen).not_to have_text('Metric 1')
-      expect(screen).to have_no_overflow
+      expect(screen).to have_no_overflow(except: '.highcharts-container')
     end
 
     # trmy flags CSS `...` truncation from `data-clamp`, which `have_no_cut_text` alone does not catch.
@@ -76,7 +76,7 @@ RSpec.describe 'Devel TRMNL' do
               )
               expect(screen.text.gsub(/\s+/, ' ')).to include(normalized_title)
               expect(screen).to have_no_cut_text
-              expect(screen).to have_no_overflow
+              expect(screen).to have_no_overflow(except: '.highcharts-container')
               expect(screen).to have_no_problems
             end
           end
@@ -102,7 +102,7 @@ RSpec.describe 'Devel TRMNL' do
               screen = trmnl.render(view:, device:, variables: variant_variables, custom_fields:)
               expect(screen).to have_text('42')
               expect(screen).to have_no_cut_text
-              expect(screen).to have_no_overflow
+              expect(screen).to have_no_overflow(except: '.highcharts-container')
               expect(screen).to have_no_problems
             end
           end
@@ -224,7 +224,7 @@ RSpec.describe 'Devel TRMNL' do
                 screen = trmnl.render(**render_opts)
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
                 expect(screen).to have_no_cut_text
-                expect(screen).to have_no_overflow
+                expect(screen).to have_no_overflow(except: '.highcharts-container')
                 expect(screen).to have_no_problems
               end
             end

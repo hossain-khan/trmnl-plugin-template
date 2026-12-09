@@ -241,17 +241,29 @@
 
 {% comment %}
   Chart Starter (uncomment in a view template when displaying Highcharts):
+  <script src="https://trmnl.com/js/highcharts/12.3.0/highcharts.js"></script>
+  <script src="https://trmnl.com/js/highcharts/12.3.0/pattern-fill.js"></script>
   {% assign chart_id = "chart-" | append_random %}
-  <div id="{{ chart_id }}" class="w--full h--full"></div>
+  <div id="{{ chart_id }}" class="w--full h--[32cqh]"></div>
   <script>
-    TRMNLCharts.watch(function() {
-      const el = document.getElementById("{{ chart_id }}");
-      if (!el) return;
-      Highcharts.chart(el, TRMNLCharts.merge(TRMNLCharts.options(el), {
-        chart: { type: "line", animation: false, height: TRMNLPaint.px(180, { el: el }) },
-        plotOptions: { series: { animation: false } },
-        series: TRMNLCharts.series([{ name: "Metric", data: {{ chart_data | json }} }])
-      }));
-    });
+    (function () {
+      var el = "{{ chart_id }}";
+      var tries = 0;
+      (function wait() {
+        if (window.TRMNLCharts && window.Highcharts) {
+          TRMNLCharts.watch(el, function () {
+            var node = document.getElementById(el);
+            var h = (node && node.clientHeight > 0) ? node.clientHeight : TRMNLPaint.px(160, { el: el });
+            return Highcharts.chart(el, TRMNLCharts.merge(TRMNLCharts.options({ el: el }), {
+              chart: { type: "column", animation: false, height: h },
+              plotOptions: { series: { animation: false } },
+              series: [{ name: "Metric", data: {{ chart_data | json }}, color: TRMNLCharts.series(0, 1, { el: el }) }]
+            }));
+          });
+          return;
+        }
+        if (++tries < 200) setTimeout(wait, 50);
+      })();
+    })();
   </script>
 {% endcomment %}
