@@ -24,6 +24,8 @@ const DEVICE_ORIENTATIONS = [
   { device: 'og_bwry', orientation: 'portrait', label: 'TRMNL OG Color (`og_bwry` / `color-4bwry`) — Portrait (480×800)' },
   { device: 'v2', orientation: 'landscape', label: 'TRMNL X (`v2`) — Landscape (1040×780)' },
   { device: 'v2', orientation: 'portrait', label: 'TRMNL X (`v2`) — Portrait (780×1040)' },
+  { device: 'frame', orientation: 'landscape', label: 'TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)' },
+  { device: 'frame', orientation: 'portrait', label: 'TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)' },
 ];
 
 // Matches: "... data variation scenarios [scenario_id] Scenario Label renders on device (orientation, view)"

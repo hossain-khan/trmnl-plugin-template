@@ -205,7 +205,7 @@ RSpec.describe 'Devel TRMNL' do
       }
     ]
 
-    targets = %w[og_png og_bwry v2]
+    targets = %w[og_png og_bwry v2 frame]
 
     scenarios.each do |scenario|
       context "[#{scenario[:id]}] #{scenario[:label]}" do
@@ -213,13 +213,15 @@ RSpec.describe 'Devel TRMNL' do
           %w[landscape portrait].each do |orientation|
             %w[full half_horizontal half_vertical quadrant].each do |view|
               it "renders on #{device} (#{orientation}, #{view})" do
-                screen = trmnl.render(
+                render_opts = {
                   view:,
                   device:,
                   orientation:,
                   variables: sample_data.merge(scenario[:payload]),
                   custom_fields: custom_fields.merge(scenario[:fields])
-                )
+                }
+                render_opts[:palette] = 'color-6a' if device == 'frame'
+                screen = trmnl.render(**render_opts)
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
                 expect(screen).to have_no_cut_text
                 expect(screen).to have_no_overflow

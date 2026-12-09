@@ -26,6 +26,7 @@
     "serve": "./bin/trmnlp serve",
     "build": "./bin/trmnlp build --png",
     "build:color": "./bin/trmnlp build --png --palette color-4bwry",
+    "build:frame": "./bin/trmnlp build --png --width 2560 --height 1440 --palette color-6a",
     "lint": "./bin/trmnlp lint",
     "test": "./bin/trmnlp test --report report",
     "layout:report": "node scripts/generate-layout-tests-md.js",
