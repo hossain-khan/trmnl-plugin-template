@@ -39,6 +39,7 @@ A complete, production-ready starter template for building custom Private Plugin
    npm run layout:report              # Generate tests/LAYOUT_TESTS.md visual preview gallery & tests/images/
    ./bin/trmnlp build --png           # Render static HTML + palette-accurate PNG screenshots into _build/
    npm run build:color                # Render 4-color BWRY (color-4bwry) PNG screenshots into _build/
+   npm run build:frame                # Render TRMNL Frame (2560x1440, color-6a) PNG screenshots into _build/
    ```
 
 5. **Push to TRMNL** (optional):
