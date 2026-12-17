@@ -135,6 +135,22 @@ The included [`bin/trmnlp`](bin/trmnlp) wrapper script automatically uses a loca
 ./bin/trmnlp push
 ```
 
+## Step 5: Run the AI Visual Layout Audit for Your New Plugin
+
+This template ships with a **starter baseline audit** (`Devel TRMNL`) in [`docs/layout-audit/`](docs/layout-audit/). Once you finish developing your own plugin and updating [`tests/plugin_spec.rb`](tests/plugin_spec.rb), **re-run the visual audit using an AI coding agent** (Claude Code, Codex, Copilot, Cursor, Gemini CLI, OpenCode, or Antigravity) to generate a fresh, plugin-specific audit:
+
+```bash
+# 1. Regenerate screenshots and gallery for your new plugin
+./bin/trmnlp lint
+./bin/trmnlp test --report report
+npm run layout:report
+npm run layout:sheets    # Optional: build 2x2 contact sheets in _build/contact-sheets/
+```
+
+2. Copy the **Copy-Paste AI Reviewer Prompt** from [`docs/layout-audit/README.md`](docs/layout-audit/README.md#copy-paste-ai-reviewer-prompt) into your AI coding agent.
+3. The agent will inspect every screenshot in `tests/images/`, replace the template's `Devel TRMNL` metadata/variations/findings in [`docs/layout-audit/layout-render-assessments.json`](docs/layout-audit/layout-render-assessments.json) with your plugin's own assessments, and regenerate [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html) via `npm run layout:audit`.
+4. Review the generated HTML report locally, fix any `broken` or `warning` findings, and re-run the audit before publishing.
+
 ## Useful Variables & Filters
 
 ### TRMNL Global Variables (`{{ trmnl }}`)

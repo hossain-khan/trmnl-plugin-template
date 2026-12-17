@@ -84,6 +84,7 @@ npm run layout:audit     # Validate 100% coverage in layout-render-assessments.j
 ```
 - Visually inspect **every** rendering in `tests/images/` (via `_build/contact-sheets/*.png` or individual PNGs) — never mark renderings `pass` without looking.
 - Record reusable findings in `docs/layout-audit/layout-render-assessments.json` with concrete Framework 3.4 + Liquid fixes verified against `.claude/skills/trmnl/references/`.
+- **New plugin cloned from this template**: After implementing a new plugin's templates and `tests/plugin_spec.rb` scenarios, run the audit to **replace** the starter template's `Devel TRMNL` metadata, `variations`, `devices`/`views` (if changed), `findings`, and `renderings` with the new plugin's own visual audit — do not leave starter-template assessments behind.
 - Re-run `npm run layout:audit` (exits non-zero if any PNG in `tests/images/` is unassessed or any status mismatches its `issue_ids`) and commit the JSON + generated HTML report together.
 
 ### Step 5: Pre-`trmy` & Marketplace Submission Checklist

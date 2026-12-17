@@ -87,10 +87,18 @@ python3 scripts/generate-contact-sheets.py
 
 ## Starting a New Plugin from This Template
 
-When you customize `src/*.liquid` and `tests/plugin_spec.rb` for your own plugin:
-1. Update `tests/plugin_spec.rb` with your plugin's scenarios and run `./bin/trmnlp test --report report && npm run layout:report`.
-2. Update `title`, `variations`, `devices`, `views`, `findings`, and `renderings` in `docs/layout-audit/layout-render-assessments.json` to match your new `tests/images/*.png` files.
-3. Run `npm run layout:audit` to verify 100% coverage and regenerate `docs/layout-audit/layout-audit-report.html`.
+This template ships with a starter baseline audit for `Devel TRMNL`. Once you clone the repo, develop your own plugin in `src/`, and customize `tests/plugin_spec.rb`, **run the audit with an AI coding agent** to generate a plugin-specific audit:
+
+1. Regenerate screenshots for your new plugin:
+   ```bash
+   ./bin/trmnlp lint
+   ./bin/trmnlp test --report report
+   npm run layout:report
+   npm run layout:sheets
+   ```
+2. Paste the **Copy-Paste AI Reviewer Prompt** below into your AI coding agent (Claude Code, Codex, Copilot, Cursor, Gemini CLI, OpenCode, or Antigravity).
+3. Have the agent visually inspect all new PNGs in `tests/images/` and **replace** the starter template's `title`, `variations`, `devices`/`views`, `findings`, and `renderings` in `docs/layout-audit/layout-render-assessments.json` with your new plugin's assessments.
+4. Run `npm run layout:audit` to validate 100% coverage and regenerate `docs/layout-audit/layout-audit-report.html`, then commit the updated JSON and HTML report.
 
 ## JSON Schema Quick Reference (v1)
 
