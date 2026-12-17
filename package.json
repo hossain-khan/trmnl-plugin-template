@@ -1,6 +1,6 @@
 {
   "name": "trmnl-plugin-template",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "A production-ready template for creating TRMNL plugins with Framework 3.4, trmnlp local preview & testing, and AI agent skills",
   "keywords": [
     "trmnl",
