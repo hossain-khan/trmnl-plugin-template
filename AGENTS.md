@@ -12,6 +12,7 @@ This repository integrates **[`usetrmnl/trmnl-agent-skills`](https://github.com/
 | 2 | [`.claude/skills/trmnl/references/agent_prompt.md`](.claude/skills/trmnl/references/agent_prompt.md) | Core rules: data-first hard gate, mandatory workflows, view dimensions (`800×480`, `800×240`, `400×480`, `400×240`), layout system, image dithering, no-custom-styles, no-emojis, common mistakes |
 | 3 | [`.claude/skills/trmnl/references/template_guide.md`](.claude/skills/trmnl/references/template_guide.md) | Complete TRMNL Framework 3.4 design system reference — every framework class, layout pattern, chart code, item component, and custom-fields YAML schema |
 | 4 | [`.claude/skills/trmnl/references/framework_v3_guide.md`](.claude/skills/trmnl/references/framework_v3_guide.md) | Framework v3 supplement: chromatic palette (`text--red`, `bg--blue`, etc.), CSS variables, label variants, `TRMNLCharts`, `TRMNLMaps`, `image--adaptive`, and v3 migration patterns |
+| 5 | [`.claude/skills/trmnl-layout-audit/SKILL.md`](.claude/skills/trmnl-layout-audit/SKILL.md) | Invocable `trmnl-layout-audit` skill — automates screenshot regeneration, contact sheets, visual inspection, JSON assessment updates, and HTML report generation |
 
 ## 2. Project Layout (`trmnlp` Standard)
 
@@ -76,7 +77,7 @@ Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)
 
 ### Step 4: Persistent Visual Layout Audit (`docs/layout-audit/`)
-After regenerating screenshots (`npm run layout:report`), run the persistent visual audit loop documented in [`docs/layout-audit/README.md`](docs/layout-audit/README.md):
+Invoke the bundled **[`trmnl-layout-audit`](.claude/skills/trmnl-layout-audit/SKILL.md)** skill (e.g. `/trmnl-layout-audit` or *"run the layout audit"*), or run the persistent visual audit loop documented in [`docs/layout-audit/README.md`](docs/layout-audit/README.md):
 ```bash
 npm run layout:report    # Refresh tests/images/ and tests/LAYOUT_TESTS.md
 npm run layout:sheets    # Optional: tile 4 views per device/orientation into _build/contact-sheets/

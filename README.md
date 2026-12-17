@@ -43,7 +43,7 @@ A complete, production-ready starter template for building custom Private Plugin
    npm run build:color                # Render 4-color BWRY (color-4bwry) PNG screenshots into _build/
    npm run build:frame                # Render TRMNL Frame (2560x1440, color-6a) PNG screenshots into _build/
    ```
-   > **Cloned this template for a new plugin?** The repo ships with a starter baseline audit (`Devel TRMNL`) in [`docs/layout-audit/`](docs/layout-audit/). After developing your plugin and updating [`tests/plugin_spec.rb`](tests/plugin_spec.rb), run the **Copy-Paste AI Reviewer Prompt** in [`docs/layout-audit/README.md`](docs/layout-audit/README.md#copy-paste-ai-reviewer-prompt) with your AI coding agent so it inspects your new screenshots and generates your plugin-specific audit report.
+   > **Cloned this template for a new plugin?** The repo ships with a starter baseline audit (`Devel TRMNL`) in [`docs/layout-audit/`](docs/layout-audit/) and a bundled **[`trmnl-layout-audit`](.claude/skills/trmnl-layout-audit/SKILL.md)** skill. After developing your plugin and updating [`tests/plugin_spec.rb`](tests/plugin_spec.rb), invoke `/trmnl-layout-audit` (or say *"run the layout audit"*) in your AI coding agent — or paste the prompt from [`docs/layout-audit/README.md`](docs/layout-audit/README.md#copy-paste-ai-reviewer-prompt) — to generate your plugin-specific audit report.
 
 5. **Push to TRMNL** (optional):
    ```bash
@@ -57,7 +57,9 @@ A complete, production-ready starter template for building custom Private Plugin
 your-plugin-name/
 ├── .claude/
 │   ├── settings.json                     # Auto-enables trmnl@trmnl-agent-skills in Claude Code
-│   └── skills/trmnl/                     # Bundled usetrmnl/trmnl-agent-skills (SKILL.md + verbatim refs)
+│   └── skills/
+│       ├── trmnl/                        # Bundled usetrmnl/trmnl-agent-skills (SKILL.md + verbatim refs)
+│       └── trmnl-layout-audit/           # Invocable visual layout audit skill (SKILL.md)
 ├── .github/
 │   ├── instructions/
 │   │   └── trmnl.instructions.md         # GitHub Copilot TRMNL skill instructions

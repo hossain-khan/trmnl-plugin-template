@@ -137,19 +137,11 @@ The included [`bin/trmnlp`](bin/trmnlp) wrapper script automatically uses a loca
 
 ## Step 5: Run the AI Visual Layout Audit for Your New Plugin
 
-This template ships with a **starter baseline audit** (`Devel TRMNL`) in [`docs/layout-audit/`](docs/layout-audit/). Once you finish developing your own plugin and updating [`tests/plugin_spec.rb`](tests/plugin_spec.rb), **re-run the visual audit using an AI coding agent** (Claude Code, Codex, Copilot, Cursor, Gemini CLI, OpenCode, or Antigravity) to generate a fresh, plugin-specific audit:
+This template ships with a **starter baseline audit** (`Devel TRMNL`) in [`docs/layout-audit/`](docs/layout-audit/) and a ready-to-use **`trmnl-layout-audit`** agent skill at [`.claude/skills/trmnl-layout-audit/SKILL.md`](.claude/skills/trmnl-layout-audit/SKILL.md). Once you finish developing your own plugin and updating [`tests/plugin_spec.rb`](tests/plugin_spec.rb), invoke the audit with your AI coding agent (Claude Code, Codex, Copilot, Cursor, Gemini CLI, OpenCode, or Antigravity):
 
-```bash
-# 1. Regenerate screenshots and gallery for your new plugin
-./bin/trmnlp lint
-./bin/trmnlp test --report report
-npm run layout:report
-npm run layout:sheets    # Optional: build 2x2 contact sheets in _build/contact-sheets/
-```
-
-2. Copy the **Copy-Paste AI Reviewer Prompt** from [`docs/layout-audit/README.md`](docs/layout-audit/README.md#copy-paste-ai-reviewer-prompt) into your AI coding agent.
-3. The agent will inspect every screenshot in `tests/images/`, replace the template's `Devel TRMNL` metadata/variations/findings in [`docs/layout-audit/layout-render-assessments.json`](docs/layout-audit/layout-render-assessments.json) with your plugin's own assessments, and regenerate [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html) via `npm run layout:audit`.
-4. Review the generated HTML report locally, fix any `broken` or `warning` findings, and re-run the audit before publishing.
+1. **Fastest way (Agent Skill):** Invoke `/trmnl-layout-audit` (or tell your agent *"run the trmnl-layout-audit skill"*). It automatically reads the Framework 3.4 references, runs `trmnlp lint` / `trmnlp test` / `layout:report` / `layout:sheets`, visually inspects every screenshot, replaces the starter `Devel TRMNL` baseline in `docs/layout-audit/layout-render-assessments.json`, and regenerates `docs/layout-audit/layout-audit-report.html`.
+2. **Manual / Copy-Paste fallback:** If your agent does not auto-load `.claude/skills/`, copy the **Copy-Paste AI Reviewer Prompt** from [`docs/layout-audit/README.md`](docs/layout-audit/README.md#copy-paste-ai-reviewer-prompt) into your agent.
+3. Review the generated [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html) locally, fix any `broken` or `warning` findings, and re-run the skill before publishing.
 
 ## Useful Variables & Filters
 
