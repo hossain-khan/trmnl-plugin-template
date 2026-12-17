@@ -4,7 +4,7 @@ This repository integrates **[`usetrmnl/trmnl-agent-skills`](https://github.com/
 
 ## 1. Read First — Official TRMNL Production References
 
-The bundled references in `.claude/skills/trmnl/references/` are **verbatim copies** of the prompts TRMNL's own production AI assistant and MCP server use:
+**Always read these references before writing or modifying markup, proposing layout fixes, or auditing screenshots.** The bundled references in `.claude/skills/trmnl/references/` are **verbatim copies** of the prompts TRMNL's own production AI assistant and MCP server use:
 
 | # | Reference | What it covers |
 |---|---|---|
@@ -28,8 +28,19 @@ trmnl-plugin-template/
 │   ├── quadrant.liquid           # Quadrant view (400×240)
 │   ├── transform.js.example      # Optional JavaScript serverless transform template
 │   └── transform.py.example      # Optional Python serverless transform template
+├── docs/
+│   └── layout-audit/
+│       ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings
+│       ├── layout-audit-report.html        # Generated self-contained HTML audit report (do not hand-edit)
+│       └── README.md                       # Audit rubric, workflow, schema & copy-paste AI reviewer prompt
+├── scripts/
+│   ├── generate-layout-tests-md.js         # Builds tests/LAYOUT_TESTS.md & tests/images/ from report/report.json
+│   ├── generate-layout-audit-report.py     # Validates layout-render-assessments.json & generates HTML report
+│   └── generate-contact-sheets.py          # Optional Pillow helper to tile 4 views into _build/contact-sheets/
 ├── tests/
-│   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── plugin_spec.rb                      # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── LAYOUT_TESTS.md                     # Generated visual screenshot gallery
+│   └── images/                             # Rendered scenario PNGs covered by the layout audit
 └── assets/
     ├── icon.svg                  # 512×512 marketplace icon source (SVG)
     ├── icon.png                  # 512×512 marketplace icon (PNG)
@@ -64,7 +75,19 @@ Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical
 - Proper visual hierarchy, scaling (`md:` / `lg:` steps), and whitespace balance
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)
 
-### Step 4: Pre-`trmy` & Marketplace Submission Checklist
+### Step 4: Persistent Visual Layout Audit (`docs/layout-audit/`)
+After regenerating screenshots (`npm run layout:report`), run the persistent visual audit loop documented in [`docs/layout-audit/README.md`](docs/layout-audit/README.md):
+```bash
+npm run layout:report    # Refresh tests/images/ and tests/LAYOUT_TESTS.md
+npm run layout:sheets    # Optional: tile 4 views per device/orientation into _build/contact-sheets/
+npm run layout:audit     # Validate 100% coverage in layout-render-assessments.json & regenerate HTML report
+```
+- Visually inspect **every** rendering in `tests/images/` (via `_build/contact-sheets/*.png` or individual PNGs) — never mark renderings `pass` without looking.
+- Record reusable findings in `docs/layout-audit/layout-render-assessments.json` with concrete Framework 3.4 + Liquid fixes verified against `.claude/skills/trmnl/references/`.
+- Re-run `npm run layout:audit` (exits non-zero if any PNG in `tests/images/` is unassessed or any status mismatches its `issue_ids`) and commit the JSON + generated HTML report together.
+
+### Step 5: Pre-`trmy` & Marketplace Submission Checklist
+- **Device-Prefix Rule (Critical for Frame)**: `sm:` targets Kindle; `md:` targets TRMNL OG **and** TRMNL Frame (`screen--frame` + `screen--md`); `lg:` targets TRMNL X (`screen--lg`). There is **no `frame:` or `xl:` CSS prefix** — branch in Liquid on `trmnl.device.model == 'frame'` or `trmnl.device.width` for Frame-specific scaling.
 - **Horizontal Blowout Prevention**: Add `w--full w--max-full w--min-0` on flex/grid containers (`.item`, `.content`, `.flex`) and `data-fit-value="true"` spans so long unbreakable words or dense metrics never push past container bounds.
 - **`data-fit-value` Height vs. Width**: `data-fit-value` / `data-value-fit-max-height` constrains height, not single-word width — step down initial `value--*` sizes in Liquid (e.g. based on string length) when long words or multi-digit values appear.
 - **Portrait Breakpoint Cascade**: Stack multi-column grids across both OG and TRMNL X portrait using `portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1`, use `md:portrait:*` / `lg:portrait:*` when overriding `md:*` / `lg:*`, and add `data-clamp` + responsive `value--*` sizes on secondary cards.

@@ -37,6 +37,7 @@ A complete, production-ready starter template for building custom Private Plugin
    ./bin/trmnlp lint                  # Run all 36 official TRMNL static lint checks
    ./bin/trmnlp test --report report  # Headless Firefox RSpec tests (OG & X, portrait, dark mode, data-variation scenarios)
    npm run layout:report              # Generate tests/LAYOUT_TESTS.md visual preview gallery & tests/images/
+   npm run layout:audit               # Validate docs/layout-audit/layout-render-assessments.json & generate HTML audit report
    ./bin/trmnlp build --png           # Render static HTML + palette-accurate PNG screenshots into _build/
    npm run build:color                # Render 4-color BWRY (color-4bwry) PNG screenshots into _build/
    npm run build:frame                # Render TRMNL Frame (2560x1440, color-6a) PNG screenshots into _build/
@@ -64,6 +65,12 @@ your-plugin-name/
 │   └── demo/                             # Demo preview screenshots & sample-data.json
 ├── bin/
 │   └── trmnlp                            # Official self-updating CLI wrapper (local gem or trmnl/trmnlp Docker image)
+├── docs/
+│   └── layout-audit/                     # Persistent visual audit JSON, generated HTML report & AI workflow README
+├── scripts/
+│   ├── generate-layout-tests-md.js       # Builds tests/LAYOUT_TESTS.md & tests/images/ from report/report.json
+│   ├── generate-layout-audit-report.py   # Validates layout-render-assessments.json & builds static HTML report
+│   └── generate-contact-sheets.py        # Optional helper to tile 4 views into _build/contact-sheets/
 ├── src/
 │   ├── settings.yml                      # Official TRMNL plugin settings, framework_version & custom_fields
 │   ├── shared.liquid                     # Shared variables, inline SVG logo, reusable `{% template %}` partials

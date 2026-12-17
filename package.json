@@ -30,6 +30,8 @@
     "lint": "./bin/trmnlp lint",
     "test": "./bin/trmnlp test --report report",
     "layout:report": "node scripts/generate-layout-tests-md.js",
+    "layout:sheets": "python3 scripts/generate-contact-sheets.py",
+    "layout:audit": "python3 scripts/generate-layout-audit-report.py",
     "validate": "./bin/trmnlp lint && ./bin/trmnlp test",
     "push": "./bin/trmnlp push"
   },
@@ -41,6 +43,8 @@
     "src/",
     "assets/",
     "bin/",
+    "docs/",
+    "scripts/",
     "tests/",
     ".trmnlp.yml",
     "custom-fields.yml",
