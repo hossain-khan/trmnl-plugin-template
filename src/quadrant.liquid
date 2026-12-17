@@ -20,10 +20,10 @@
   {% assign hero_len = hero_val | size %}
 
   <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center w--full w--max-full w--min-0">
-    <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--large md:value--xlarge lg:value--xxxlarge{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+    <span class="value {% if is_frame %}{% if hero_len > 10 %}value--large{% elsif hero_len > 5 %}value--xlarge{% else %}value--giga{% endif %}{% else %}{% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--large md:value--xlarge lg:value--xxxlarge{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
       {{ hero_val }}
     </span>
-    <span class="label lg:label--large" data-clamp="2" data-clamp-lg="2">
+    <span class="label {% if is_frame %}label--xlarge{% else %}lg:label--large{% endif %}" data-clamp="2" data-clamp-lg="2" data-clamp-portrait="3" data-clamp-md-portrait="3">
       {{ title | default: "Quick Stats" }}
     </span>
   </div>
