@@ -11,6 +11,7 @@ A persistent, repeatable visual quality audit for every rendered layout screensh
 | [`README.md`](README.md) | This workflow guide, rubric, schema reference, and copy-paste AI reviewer prompt |
 | [`scripts/generate-layout-audit-report.py`](../../scripts/generate-layout-audit-report.py) | Python 3 stdlib validator & HTML report generator (`npm run layout:audit`) |
 | [`scripts/generate-contact-sheets.py`](../../scripts/generate-contact-sheets.py) | Optional Pillow helper that tiles 4 views per `(variation, device, orientation)` into `_build/contact-sheets/` for fast visual inspection |
+| [`.claude/skills/trmnl-layout-audit/SKILL.md`](../../.claude/skills/trmnl-layout-audit/SKILL.md) | Invocable AI agent skill (`/trmnl-layout-audit`) that runs this entire audit workflow end-to-end |
 
 ## Current Coverage
 
@@ -89,16 +90,8 @@ python3 scripts/generate-contact-sheets.py
 
 This template ships with a starter baseline audit for `Devel TRMNL`. Once you clone the repo, develop your own plugin in `src/`, and customize `tests/plugin_spec.rb`, **run the audit with an AI coding agent** to generate a plugin-specific audit:
 
-1. Regenerate screenshots for your new plugin:
-   ```bash
-   ./bin/trmnlp lint
-   ./bin/trmnlp test --report report
-   npm run layout:report
-   npm run layout:sheets
-   ```
-2. Paste the **Copy-Paste AI Reviewer Prompt** below into your AI coding agent (Claude Code, Codex, Copilot, Cursor, Gemini CLI, OpenCode, or Antigravity).
-3. Have the agent visually inspect all new PNGs in `tests/images/` and **replace** the starter template's `title`, `variations`, `devices`/`views`, `findings`, and `renderings` in `docs/layout-audit/layout-render-assessments.json` with your new plugin's assessments.
-4. Run `npm run layout:audit` to validate 100% coverage and regenerate `docs/layout-audit/layout-audit-report.html`, then commit the updated JSON and HTML report.
+- **One-step (Agent Skill):** Invoke `/trmnl-layout-audit` (or tell your AI agent *"run the `trmnl-layout-audit` skill"*). The bundled skill at [`.claude/skills/trmnl-layout-audit/SKILL.md`](../../.claude/skills/trmnl-layout-audit/SKILL.md) automatically regenerates screenshots, builds contact sheets, visually inspects every PNG, replaces the `Devel TRMNL` starter baseline in `layout-render-assessments.json`, and runs `npm run layout:audit`.
+- **Manual / Copy-Paste fallback:** If your AI harness does not auto-load `.claude/skills/`, regenerate screenshots (`./bin/trmnlp lint && ./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`) and paste the **Copy-Paste AI Reviewer Prompt** below into your agent.
 
 ## JSON Schema Quick Reference (v1)
 

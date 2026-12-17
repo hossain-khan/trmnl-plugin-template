@@ -52,7 +52,7 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
    npm run layout:sheets   # Optional: build 2x2 contact sheets in _build/contact-sheets/
    npm run layout:audit    # Validate docs/layout-audit/layout-render-assessments.json & regenerate HTML report
    ```
-   Visually inspect every rendering in `tests/images/`, record reusable findings with Framework 3.4-valid fixes in `docs/layout-audit/layout-render-assessments.json`, and regenerate `docs/layout-audit/layout-audit-report.html`. See [`docs/layout-audit/README.md`](../../docs/layout-audit/README.md) for the full rubric and AI reviewer prompt.
+   Follow [`.claude/skills/trmnl-layout-audit/SKILL.md`](../../.claude/skills/trmnl-layout-audit/SKILL.md) (or invoke `/trmnl-layout-audit`) to visually inspect every rendering in `tests/images/`, record reusable findings with Framework 3.4-valid fixes in `docs/layout-audit/layout-render-assessments.json`, and regenerate `docs/layout-audit/layout-audit-report.html`. See [`docs/layout-audit/README.md`](../../docs/layout-audit/README.md) for the full rubric and AI reviewer prompt.
 
 ## Layout Hardening Rules (Framework 3.4)
 
