@@ -32,16 +32,18 @@ A complete, production-ready starter template for building custom Private Plugin
    - Update [`.trmnlp.yml`](.trmnlp.yml) with local mock `custom_fields`, `variables`, `time_zone`, or `asset_overrides`
    - Edit the 5 Liquid templates in [`src/`](src/) (`full`, `half_horizontal`, `half_vertical`, `quadrant`, `shared`)
 
-4. **Lint, Test, and Render Screenshots Locally**:
+4. **Lint, Test, Audit, and Render Screenshots Locally**:
    ```bash
    ./bin/trmnlp lint                  # Run all 36 official TRMNL static lint checks
    ./bin/trmnlp test --report report  # Headless Firefox RSpec tests (OG & X, portrait, dark mode, data-variation scenarios)
    npm run layout:report              # Generate tests/LAYOUT_TESTS.md visual preview gallery & tests/images/
+   npm run layout:sheets              # Optional: tile 4 views per device/orientation into _build/contact-sheets/
    npm run layout:audit               # Validate docs/layout-audit/layout-render-assessments.json & generate HTML audit report
    ./bin/trmnlp build --png           # Render static HTML + palette-accurate PNG screenshots into _build/
    npm run build:color                # Render 4-color BWRY (color-4bwry) PNG screenshots into _build/
    npm run build:frame                # Render TRMNL Frame (2560x1440, color-6a) PNG screenshots into _build/
    ```
+   > **Cloned this template for a new plugin?** The repo ships with a starter baseline audit (`Devel TRMNL`) in [`docs/layout-audit/`](docs/layout-audit/). After developing your plugin and updating [`tests/plugin_spec.rb`](tests/plugin_spec.rb), run the **Copy-Paste AI Reviewer Prompt** in [`docs/layout-audit/README.md`](docs/layout-audit/README.md#copy-paste-ai-reviewer-prompt) with your AI coding agent so it inspects your new screenshots and generates your plugin-specific audit report.
 
 5. **Push to TRMNL** (optional):
    ```bash
