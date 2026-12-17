@@ -25,15 +25,15 @@
 
   {% comment %} Top Hero Section: Primary Value + Status Badge {% endcomment %}
   <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
-    {% render "status_badge", status: status, message: status_label %}
-    <span class="value {% if hero_len > 10 %}value--base md:value--large lg:value--xlarge{% elsif hero_len > 5 %}value--large md:value--xlarge lg:value--xxxlarge{% else %}value--xxlarge md:value--xxxlarge lg:value--giga{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+    {% render "status_badge", status: status, message: status_label, is_frame: is_frame %}
+    <span class="value {% if is_frame %}{% if hero_len > 10 %}value--xxlarge{% elsif hero_len > 5 %}value--mega{% else %}value--peta{% endif %}{% else %}{% if hero_len > 10 %}value--base md:value--large lg:value--xlarge{% elsif hero_len > 5 %}value--large md:value--xlarge lg:value--xxxlarge{% else %}value--xxlarge md:value--xxxlarge lg:value--giga{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
       {{ hero_val }}
     </span>
-    <span class="title title--base lg:title--xlarge">
+    <span class="title {% if is_frame %}title--xxlarge{% else %}title--base lg:title--xlarge{% endif %}">
       {{ title | default: "Example Value" }}
     </span>
     {% if status_description %}
-    <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
+    <span class="description {% if is_frame %}description--xlarge{% else %}lg:description--large{% endif %}" data-clamp="2" data-clamp-lg-portrait="3">
       {{ status_description }}
     </span>
     {% endif %}

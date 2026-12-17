@@ -20,14 +20,14 @@
 
   {% comment %} Primary content area - stacked vertically {% endcomment %}
   <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
-    {% render "status_badge", status: status, message: status_label %}
-    <span class="value {% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xxlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--xlarge md:value--xxlarge lg:value--mega{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
+    {% render "status_badge", status: status, message: status_label, is_frame: is_frame %}
+    <span class="value {% if is_frame %}{% if hero_len > 10 %}value--large{% elsif hero_len > 5 %}value--xxlarge{% else %}value--giga{% endif %}{% else %}{% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xxlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--xlarge md:value--xxlarge lg:value--mega{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
       {{ hero_val }}
     </span>
-    <span class="title title--small md:title--base lg:title--large">
+    <span class="title {% if is_frame %}title--xlarge{% else %}title--small md:title--base lg:title--large{% endif %}">
       {{ title | default: "Example Value" }}
     </span>
-    <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
+    <span class="description {% if is_frame %}description--xlarge{% else %}lg:description--large{% endif %}" data-clamp="2" data-clamp-portrait="4" data-clamp-md-portrait="4" data-clamp-lg-portrait="3">
       {{ status_description | default: "Everything is configured and running." }}
     </span>
   </div>
@@ -46,22 +46,22 @@
     <div class="item w--min-0">
       <div class="meta"></div>
       <div class="content w--full w--max-full w--min-0">
-        <span class="value {% if d1_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d1_str }}</span>
-        <span class="label label--small lg:label--base">M1</span>
+        <span class="value {% if is_frame %}{% if d1_len > 4 %}value--small{% else %}value--large{% endif %}{% else %}{% if d1_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d1_str }}</span>
+        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %}">M1</span>
       </div>
     </div>
     <div class="item w--min-0">
       <div class="meta"></div>
       <div class="content w--full w--max-full w--min-0">
-        <span class="value {% if d2_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d2_str }}</span>
-        <span class="label label--small lg:label--base">M2</span>
+        <span class="value {% if is_frame %}{% if d2_len > 4 %}value--small{% else %}value--large{% endif %}{% else %}{% if d2_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d2_str }}</span>
+        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %}">M2</span>
       </div>
     </div>
     <div class="item w--min-0">
       <div class="meta"></div>
       <div class="content w--full w--max-full w--min-0">
-        <span class="value {% if d3_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d3_str }}</span>
-        <span class="label label--small lg:label--base">M3</span>
+        <span class="value {% if is_frame %}{% if d3_len > 4 %}value--small{% else %}value--large{% endif %}{% else %}{% if d3_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d3_str }}</span>
+        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %}">M3</span>
       </div>
     </div>
   </div>
@@ -72,4 +72,8 @@
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+{% assign hv_instance_class = "" %}
+{% if resolved_instance.size > 6 %}
+  {% assign hv_instance_class = "portrait:hidden lg:portrait:block" %}
+{% endif %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance, instance_class: hv_instance_class %}

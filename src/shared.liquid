@@ -44,7 +44,17 @@
 {% assign local_time = "now" | date: "%s" | plus: utc_offset | date: "%H:%M" %}
 {% assign updated_word = "updated" | l_word: trmnl.user.locale | default: "Updated" %}
 {% assign default_instance = updated_word | append: " " | append: local_time %}
-{% assign resolved_instance = metadata | default: default_instance %}
+{% if has_data %}
+  {% assign resolved_instance = metadata | default: default_instance %}
+{% else %}
+  {% assign resolved_instance = "" %}
+{% endif %}
+
+{% if trmnl.device.model == 'frame' or trmnl.device.width >= 2000 or trmnl.device.height >= 2000 %}
+  {% assign is_frame = true %}
+{% else %}
+  {% assign is_frame = false %}
+{% endif %}
 
 {% comment %}
   ============================================================================
@@ -75,30 +85,30 @@
 {% template error_state %}
 {% if size == 'full' %}
 <div class="flex flex--col flex--center gap--medium h--full text--center">
-  <span class="label label--large label--inverted">SETUP REQUIRED</span>
-  <span class="title title--large lg:title--xlarge">Configuration Needed</span>
-  <span class="description lg:description--large" data-clamp="2" data-clamp-lg-portrait="3">
+  <span class="label {% if is_frame %}label--xlarge{% else %}label--large{% endif %} label--inverted">SETUP REQUIRED</span>
+  <span class="title {% if is_frame %}title--xxlarge{% else %}title--large lg:title--xlarge{% endif %}">Configuration Needed</span>
+  <span class="description {% if is_frame %}description--xlarge{% else %}lg:description--large{% endif %}" data-clamp="2" data-clamp-lg-portrait="3">
     {{ message | default: "Please configure this plugin with your API key and settings in the TRMNL dashboard." }}
   </span>
 </div>
 {% elsif size == 'half_horizontal' %}
 <div class="flex flex--row flex--center gap--medium h--full">
-  <span class="label label--inverted">SETUP</span>
+  <span class="label {% if is_frame %}label--large{% endif %} label--inverted">SETUP</span>
   <div class="flex flex--col gap--xsmall">
-    <span class="title title--small lg:title--base">Configuration Required</span>
-    <span class="description" data-clamp="1">{{ message | default: "Configure plugin settings to begin." }}</span>
+    <span class="title {% if is_frame %}title--large{% else %}title--small lg:title--base{% endif %}">Configuration Required</span>
+    <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="1">{{ message | default: "Configure plugin settings to begin." }}</span>
   </div>
 </div>
 {% elsif size == 'half_vertical' %}
 <div class="flex flex--col flex--center gap--small h--full text--center">
-  <span class="label label--inverted">SETUP</span>
-  <span class="title title--small lg:title--base">Configuration Required</span>
-  <span class="description" data-clamp="2">{{ message | default: "Check your plugin settings to begin." }}</span>
+  <span class="label {% if is_frame %}label--large{% endif %} label--inverted">SETUP</span>
+  <span class="title {% if is_frame %}title--large{% else %}title--small lg:title--base{% endif %}">Configuration Required</span>
+  <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="2">{{ message | default: "Check your plugin settings to begin." }}</span>
 </div>
 {% else %}
 <div class="flex flex--col flex--center gap--xsmall h--full text--center">
-  <span class="label label--small label--inverted">SETUP</span>
-  <span class="description" data-clamp="1">{{ message | default: "Configure plugin" }}</span>
+  <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--inverted">SETUP</span>
+  <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="1">{{ message | default: "Configure plugin" }}</span>
 </div>
 {% endif %}
 {% endtemplate %}
@@ -122,8 +132,8 @@
     {% if index %}<span class="index">{{ index }}</span>{% endif %}
   </div>
   <div class="content w--full w--max-full w--min-0">
-    <span class="value {% if val_len > 8 %}value--xxsmall md:value--xsmall lg:value--small{% elsif val_len > 4 %}value--xsmall md:value--small lg:value--base{% else %}value--base md:value--large lg:value--xlarge{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ val_str }}</span>
-    <span class="label lg:label--large" data-clamp="1" data-clamp-lg="2" data-clamp-lg-portrait="3">{{ label }}</span>
+    <span class="value {% if is_frame %}{% if val_len > 8 %}value--small{% elsif val_len > 4 %}value--base{% else %}value--xlarge{% endif %}{% else %}{% if val_len > 8 %}value--xxsmall md:value--xsmall lg:value--small{% elsif val_len > 4 %}value--xsmall md:value--small lg:value--base{% else %}value--base md:value--large lg:value--xlarge{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ val_str }}</span>
+    <span class="label {% if is_frame %}label--large{% else %}lg:label--large{% endif %}" data-clamp="1" data-clamp-lg="2" data-clamp-lg-portrait="3">{{ label }}</span>
   </div>
 </div>
 {% endtemplate %}
@@ -142,13 +152,13 @@
 {% template status_badge %}
 {% case status %}
 {% when 'success' %}
-  <span class="label label--success lg:label--large">{{ message | default: "Active" }}</span>
+  <span class="label label--success {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Active" }}</span>
 {% when 'warning' %}
-  <span class="label label--warning lg:label--large">{{ message | default: "Warning" }}</span>
+  <span class="label label--warning {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Warning" }}</span>
 {% when 'error' %}
-  <span class="label label--error lg:label--large">{{ message | default: "Error" }}</span>
+  <span class="label label--error {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Error" }}</span>
 {% else %}
-  <span class="label label--primary lg:label--large">{{ message | default: "Info" }}</span>
+  <span class="label label--primary {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Info" }}</span>
 {% endcase %}
 {% endtemplate %}
 
@@ -198,7 +208,7 @@
   <img class="image image--adaptive" src="{{ icon | default: 'https://trmnl.com/images/plugins/trmnl--render.svg' }}" alt="{{ title | default: 'Plugin' }}">
   <span class="title">{{ title | default: "Devel TRMNL" }}</span>
   {% if instance and instance != "" %}
-  <span class="instance">{{ instance }}</span>
+  <span class="instance {{ instance_class }}">{{ instance }}</span>
   {% endif %}
 </div>
 {% endtemplate %}

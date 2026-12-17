@@ -3,7 +3,7 @@
   "title": "Devel TRMNL — Layout Render Audit",
   "subtitle": "5 variations × 4 devices × 2 orientations × 4 views = 160 renderings",
   "updated_at": "2026-12-16",
-  "audited_commit": "efaf3af",
+  "audited_commit": "e041da8",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -80,56 +80,7 @@
       "description": "Error state ('0%', 'Offline') with show_details='false' and blank custom_title falling back to instance name."
     }
   },
-  "findings": {
-    "frame-underscaled-typography": {
-      "severity": "warning",
-      "title": "Under-scaled typography and excess whitespace on TRMNL Frame",
-      "description": "TRMNL Frame resolves as `screen--frame` + `screen--md` rather than `screen--lg`, so `lg:*` typography classes do not apply. On the 2560×1440 / 1440×2560 canvas, hero values, titles, badges, and metric labels render at OG `md:` pixel sizes, leaving large empty voids.",
-      "fix": "There is no `frame:` or `xl:` CSS prefix in Framework 3.4. Branch in Liquid on `trmnl.device.model == 'frame'` (or `trmnl.device.width >= 2000`) to emit larger Framework 3.4 classes (`value--giga`, `title--xxlarge`, `label--xxlarge`, `description--xxlarge`, `gap--large`). Re-run `npm test && npm run layout:report` and inspect `*-frame-*.png`."
-    },
-    "half-horizontal-hero-misalignment": {
-      "severity": "warning",
-      "title": "Hero value and title are misaligned in half_horizontal",
-      "description": "In `src/half_horizontal.liquid`, the hero `.value` spans `w--full` left-aligned while the `.title` underneath centers horizontally inside the `flex--col` column, stranding the primary value on the left edge while its title floats toward the middle (most visible with short/medium titles and in portrait).",
-      "fix": "Add `flex--left text--left` on the hero `col--span-5` flex container in `src/half_horizontal.liquid` (or `portrait:flex--center portrait:text--center` in portrait without forcing left-aligned `w--full` on `.value`). Verify across `*-half_horizontal.png`."
-    },
-    "half-horizontal-ignores-show-details": {
-      "severity": "warning",
-      "title": "half_horizontal ignores show_details=false toggle",
-      "description": "When `custom_fields_values.show_details` is `'false'` (`toggled` scenario), `full` and `half_vertical` hide secondary metrics, but `src/half_horizontal.liquid` still renders Metric 1, Metric 2, and Metric 3.",
-      "fix": "Wrap the `col--span-7` 3-column metrics grid in `{% if show_details %}...{% endif %}` in `src/half_horizontal.liquid`, and expand the hero block to `col--span-12` centered when `show_details` is false. Verify on `toggled-*-half_horizontal.png`."
-    },
-    "empty-state-stale-metadata-leak": {
-      "severity": "warning",
-      "title": "Stale 'Updated 2m ago' metadata shown in unconfigured empty state",
-      "description": "When `has_data` is `false`, `src/shared.liquid` still passes `metadata` ('Updated 2m ago') into `resolved_instance` for the title bar, implying fresh data was fetched despite the SETUP REQUIRED screen.",
-      "fix": "In `src/shared.liquid`, guard `resolved_instance` on `has_data` (`{% if has_data %}{% assign resolved_instance = metadata | default: default_instance %}{% else %}{% assign resolved_instance = '' %}{% endif %}`). Verify on `empty-*.png`."
-    },
-    "og-portrait-half-vertical-description-clamp": {
-      "severity": "warning",
-      "title": "Description clamps at 2 lines in OG portrait half_vertical despite vertical space",
-      "description": "In `src/half_vertical.liquid`, `data-clamp='2'` truncates `status_description` with `...` in narrow OG portrait `half_vertical` slots even though generous empty vertical space remains above and below the hero block.",
-      "fix": "Add `data-clamp-portrait='4'` (or `data-clamp-md-portrait='4'`) alongside `data-clamp='2' data-clamp-lg-portrait='3'` on the `.description` span in `src/half_vertical.liquid`. Verify on `long_text-og_*-portrait-half_vertical.png` and `dense-og_*-portrait-half_vertical.png`."
-    },
-    "og-portrait-quadrant-long-title-clamp": {
-      "severity": "warning",
-      "title": "Long title truncates at 2 lines in OG portrait quadrant",
-      "description": "In `src/quadrant.liquid`, `data-clamp='2'` cuts off 'Summary Report' (`Supercalifragilistic Infrastructure Telemetry...`) on OG portrait quadrants despite ample vertical space remaining in the slot.",
-      "fix": "Add `data-clamp-portrait='3'` (and `data-clamp-md-portrait='3'`) to the `.label` element in `src/quadrant.liquid` so portrait quadrants can use a third line before clamping. Verify on `long_text-og_*-portrait-quadrant.png`."
-    },
-    "v2-landscape-half-horizontal-title-clamp": {
-      "severity": "warning",
-      "title": "Long title truncates in TRMNL X landscape half_horizontal",
-      "description": "On `v2` landscape `half_horizontal`, `lg:title--large` combined with `data-clamp='2'` truncates the long title to `Supercalifragilistic Infrastructure Telemetry Sum...` inside the 5-column hero slot.",
-      "fix": "Step down the `lg:` title class in `src/half_horizontal.liquid` for long titles (e.g. `{% if title.size > 35 %}lg:title--base{% else %}lg:title--large{% endif %}`) or increase `data-clamp-lg='3'`. Verify on `long_text-v2-landscape-half_horizontal.png`."
-    },
-    "og-portrait-half-vertical-title-bar-truncation": {
-      "severity": "warning",
-      "title": "Title bar instance timestamp truncates mid-word on OG portrait half_vertical",
-      "description": "In the 240px-wide OG portrait `half_vertical` slot, longer `.instance` strings ('Updated 2m ago', 'Updated 15m ago', 'Synced 12:45 UTC') truncate mid-word (`Updat...`, `Synce...`) next to the plugin title.",
-      "fix": "Keep `.instance` concise in narrow mashup views (e.g. render short `HH:MM` time or omit `instance` in `src/half_vertical.liquid` on narrow portrait screens). Verify on `*-og_*-portrait-half_vertical.png`."
-    }
-  },
+  "findings": {},
   "renderings": [
     {
       "id": "empty-og_png-landscape-full",
@@ -138,11 +89,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_png-landscape-half_horizontal",
@@ -151,11 +100,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_png-landscape-half_vertical",
@@ -164,11 +111,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_png-landscape-quadrant",
@@ -179,7 +124,7 @@
       "image": "tests/images/empty-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact SETUP badge and 'Configure plugin' prompt center cleanly with no stale metadata."
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-full",
@@ -188,11 +133,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-half_horizontal",
@@ -201,11 +144,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-half_vertical",
@@ -214,12 +155,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak",
-        "og-portrait-half-vertical-title-bar-truncation"
-      ],
-      "assessment": "SETUP fallback centers cleanly, but stale 'Updated 2m ago' leaks into the narrow title bar and truncates to 'Updat...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_png-portrait-quadrant",
@@ -230,7 +168,7 @@
       "image": "tests/images/empty-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact SETUP badge and 'Configure plugin' prompt center cleanly with no stale metadata."
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-landscape-full",
@@ -239,11 +177,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-landscape-half_horizontal",
@@ -252,11 +188,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-landscape-half_vertical",
@@ -265,11 +199,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-landscape-quadrant",
@@ -280,7 +212,7 @@
       "image": "tests/images/empty-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact SETUP badge and 'Configure plugin' prompt center cleanly with no stale metadata."
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-full",
@@ -289,11 +221,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-half_horizontal",
@@ -302,11 +232,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-half_vertical",
@@ -315,12 +243,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak",
-        "og-portrait-half-vertical-title-bar-truncation"
-      ],
-      "assessment": "SETUP fallback centers cleanly, but stale 'Updated 2m ago' leaks into the narrow title bar and truncates to 'Updat...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-og_bwry-portrait-quadrant",
@@ -331,7 +256,7 @@
       "image": "tests/images/empty-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact SETUP badge and 'Configure plugin' prompt center cleanly with no stale metadata."
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-full",
@@ -340,11 +265,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-half_horizontal",
@@ -353,11 +276,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-half_vertical",
@@ -366,11 +287,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-landscape-quadrant",
@@ -381,7 +300,7 @@
       "image": "tests/images/empty-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact SETUP badge and 'Configure plugin' prompt center cleanly with no stale metadata."
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-full",
@@ -390,11 +309,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-half_horizontal",
@@ -403,11 +320,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-half_vertical",
@@ -416,11 +331,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is well-centered and legible, though stale 'Updated 2m ago' leaks into the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-v2-portrait-quadrant",
@@ -431,7 +344,7 @@
       "image": "tests/images/empty-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact SETUP badge and 'Configure plugin' prompt center cleanly with no stale metadata."
+      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-landscape-full",
@@ -440,12 +353,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is centered but under-scaled on Frame, and stale 'Updated 2m ago' appears in the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-landscape-half_horizontal",
@@ -454,12 +364,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is centered but under-scaled on Frame, and stale 'Updated 2m ago' appears in the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-landscape-half_vertical",
@@ -468,12 +375,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is centered but under-scaled on Frame, and stale 'Updated 2m ago' appears in the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-landscape-quadrant",
@@ -482,11 +386,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/empty-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Centered SETUP fallback is legible but severely under-scaled on the Frame canvas."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-portrait-full",
@@ -495,12 +397,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is centered but under-scaled on Frame, and stale 'Updated 2m ago' appears in the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-portrait-half_horizontal",
@@ -509,12 +408,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is centered but under-scaled on Frame, and stale 'Updated 2m ago' appears in the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-portrait-half_vertical",
@@ -523,12 +419,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "empty-state-stale-metadata-leak"
-      ],
-      "assessment": "SETUP fallback is centered but under-scaled on Frame, and stale 'Updated 2m ago' appears in the title bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "empty-frame-portrait-quadrant",
@@ -537,11 +430,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Centered SETUP fallback is legible but severely under-scaled on the Frame canvas."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
     },
     {
       "id": "minimal-og_png-landscape-full",
@@ -552,7 +443,7 @@
       "image": "tests/images/minimal-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar column chart, and 3 metrics balance cleanly in landscape."
+      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in landscape."
     },
     {
       "id": "minimal-og_png-landscape-half_horizontal",
@@ -561,11 +452,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' aligns flush-left while 'OK' centers awkwardly in the column; 3 secondary metrics align cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
     },
     {
       "id": "minimal-og_png-landscape-half_vertical",
@@ -576,7 +465,7 @@
       "image": "tests/images/minimal-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'Up' badge center cleanly above M1–M3 (in a 3-column row); short '1m' timestamp fits without truncation."
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
     },
     {
       "id": "minimal-og_png-landscape-quadrant",
@@ -587,7 +476,7 @@
       "image": "tests/images/minimal-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Single hero '1' and 'OK' label center cleanly with balanced breathing room."
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
     },
     {
       "id": "minimal-og_png-portrait-full",
@@ -598,7 +487,7 @@
       "image": "tests/images/minimal-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar column chart, and 3 metrics balance cleanly in portrait."
+      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in portrait."
     },
     {
       "id": "minimal-og_png-portrait-half_horizontal",
@@ -607,11 +496,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' aligns flush-left while 'OK' centers awkwardly in the column; 3 secondary metrics align cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
     },
     {
       "id": "minimal-og_png-portrait-half_vertical",
@@ -622,7 +509,7 @@
       "image": "tests/images/minimal-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'Up' badge center cleanly above M1–M3 (stacked vertically); short '1m' timestamp fits without truncation."
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
     },
     {
       "id": "minimal-og_png-portrait-quadrant",
@@ -633,7 +520,7 @@
       "image": "tests/images/minimal-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Single hero '1' and 'OK' label center cleanly with balanced breathing room."
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
     },
     {
       "id": "minimal-og_bwry-landscape-full",
@@ -644,7 +531,7 @@
       "image": "tests/images/minimal-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge with crisp yellow BWRY badge, 4-bar column chart, and 3 metrics balance cleanly in landscape."
+      "assessment": "Hero '1', 'Up' badge with yellow BWRY badge, 4-bar chart, and 3 metrics balance cleanly in landscape."
     },
     {
       "id": "minimal-og_bwry-landscape-half_horizontal",
@@ -653,11 +540,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' aligns flush-left while 'OK' centers awkwardly in the column; 3 secondary metrics align cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
     },
     {
       "id": "minimal-og_bwry-landscape-half_vertical",
@@ -668,7 +553,7 @@
       "image": "tests/images/minimal-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'Up' badge center cleanly above M1–M3 (in a 3-column row); short '1m' timestamp fits without truncation."
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
     },
     {
       "id": "minimal-og_bwry-landscape-quadrant",
@@ -679,7 +564,7 @@
       "image": "tests/images/minimal-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Single hero '1' and 'OK' label center cleanly with balanced breathing room."
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
     },
     {
       "id": "minimal-og_bwry-portrait-full",
@@ -690,7 +575,7 @@
       "image": "tests/images/minimal-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge with crisp yellow BWRY badge, 4-bar column chart, and 3 metrics balance cleanly in portrait."
+      "assessment": "Hero '1', 'Up' badge with yellow BWRY badge, 4-bar chart, and 3 metrics balance cleanly in portrait."
     },
     {
       "id": "minimal-og_bwry-portrait-half_horizontal",
@@ -699,11 +584,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' aligns flush-left while 'OK' centers awkwardly in the column; 3 secondary metrics align cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
     },
     {
       "id": "minimal-og_bwry-portrait-half_vertical",
@@ -714,7 +597,7 @@
       "image": "tests/images/minimal-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'Up' badge center cleanly above M1–M3 (stacked vertically); short '1m' timestamp fits without truncation."
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
     },
     {
       "id": "minimal-og_bwry-portrait-quadrant",
@@ -725,7 +608,7 @@
       "image": "tests/images/minimal-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Single hero '1' and 'OK' label center cleanly with balanced breathing room."
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
     },
     {
       "id": "minimal-v2-landscape-full",
@@ -736,7 +619,7 @@
       "image": "tests/images/minimal-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar column chart, and 3 metrics balance cleanly in landscape."
+      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in landscape."
     },
     {
       "id": "minimal-v2-landscape-half_horizontal",
@@ -745,11 +628,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' aligns flush-left while 'OK' centers awkwardly in the column; 3 secondary metrics align cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
     },
     {
       "id": "minimal-v2-landscape-half_vertical",
@@ -760,7 +641,7 @@
       "image": "tests/images/minimal-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'Up' badge center cleanly above M1–M3 (in a 3-column row); short '1m' timestamp fits without truncation."
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
     },
     {
       "id": "minimal-v2-landscape-quadrant",
@@ -771,7 +652,7 @@
       "image": "tests/images/minimal-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Single hero '1' and 'OK' label center cleanly with balanced breathing room."
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
     },
     {
       "id": "minimal-v2-portrait-full",
@@ -782,7 +663,7 @@
       "image": "tests/images/minimal-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar column chart, and 3 metrics balance cleanly in portrait."
+      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in portrait."
     },
     {
       "id": "minimal-v2-portrait-half_horizontal",
@@ -791,11 +672,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' aligns flush-left while 'OK' centers awkwardly in the column; 3 secondary metrics align cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
     },
     {
       "id": "minimal-v2-portrait-half_vertical",
@@ -806,7 +685,7 @@
       "image": "tests/images/minimal-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'Up' badge center cleanly above M1–M3 (stacked vertically); short '1m' timestamp fits without truncation."
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
     },
     {
       "id": "minimal-v2-portrait-quadrant",
@@ -817,7 +696,7 @@
       "image": "tests/images/minimal-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Single hero '1' and 'OK' label center cleanly with balanced breathing room."
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
     },
     {
       "id": "minimal-frame-landscape-full",
@@ -826,11 +705,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/minimal-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Chart scales to 320px height cleanly, but hero '1', badge 'Up', and metric labels are under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in landscape on Frame."
     },
     {
       "id": "minimal-frame-landscape-half_horizontal",
@@ -839,12 +716,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/minimal-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' sits flush-left while 'OK' floats centered, and all typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3 on Frame."
     },
     {
       "id": "minimal-frame-landscape-half_vertical",
@@ -853,11 +727,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/minimal-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Ultra-short values render cleanly without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp on Frame."
     },
     {
       "id": "minimal-frame-landscape-quadrant",
@@ -866,11 +738,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/minimal-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Ultra-short values render cleanly without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile on Frame."
     },
     {
       "id": "minimal-frame-portrait-full",
@@ -879,11 +749,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/minimal-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Chart scales to 320px height cleanly, but hero '1', badge 'Up', and metric labels are under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in portrait on Frame."
     },
     {
       "id": "minimal-frame-portrait-half_horizontal",
@@ -892,12 +760,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/minimal-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '1' sits flush-left while 'OK' floats centered, and all typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3 on Frame."
     },
     {
       "id": "minimal-frame-portrait-half_vertical",
@@ -906,11 +771,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/minimal-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Ultra-short values render cleanly without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp on Frame."
     },
     {
       "id": "minimal-frame-portrait-quadrant",
@@ -919,11 +782,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/minimal-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Ultra-short values render cleanly without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile on Frame."
     },
     {
       "id": "long_text-og_png-landscape-full",
@@ -934,7 +795,7 @@
       "image": "tests/images/long_text-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, and 3 formatted metrics fit cleanly (chart bars reflect test-data 100k vs non-numeric 'Now' scale)."
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
     },
     {
       "id": "long_text-og_png-landscape-half_horizontal",
@@ -945,7 +806,7 @@
       "image": "tests/images/long_text-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', wrapped long title, and 3 formatted metrics fit cleanly without truncation."
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
     },
     {
       "id": "long_text-og_png-landscape-half_vertical",
@@ -956,7 +817,7 @@
       "image": "tests/images/long_text-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', wrapped title, description, and M1–M3 render cleanly without truncation."
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
     },
     {
       "id": "long_text-og_png-landscape-quadrant",
@@ -967,7 +828,7 @@
       "image": "tests/images/long_text-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 2-line wrapped title fit cleanly inside the quadrant slot."
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
     },
     {
       "id": "long_text-og_png-portrait-full",
@@ -978,7 +839,7 @@
       "image": "tests/images/long_text-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, and 3 formatted metrics fit cleanly (chart bars reflect test-data 100k vs non-numeric 'Now' scale)."
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
     },
     {
       "id": "long_text-og_png-portrait-half_horizontal",
@@ -989,7 +850,7 @@
       "image": "tests/images/long_text-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', wrapped long title, and 3 formatted metrics fit cleanly without truncation."
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
     },
     {
       "id": "long_text-og_png-portrait-half_vertical",
@@ -998,12 +859,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-description-clamp",
-        "og-portrait-half-vertical-title-bar-truncation"
-      ],
-      "assessment": "Hero and long title wrap cleanly, but description clamps at 2 lines ('...elevated lat...') despite open space and title bar truncates to 'Updat...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
     },
     {
       "id": "long_text-og_png-portrait-quadrant",
@@ -1012,11 +870,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-quadrant-long-title-clamp"
-      ],
-      "assessment": "'Synchronization' fits cleanly, but the long title clamps to '...Telemetry...' despite unused vertical room."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
     },
     {
       "id": "long_text-og_bwry-landscape-full",
@@ -1027,7 +883,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, and 3 formatted metrics fit cleanly (chart bars reflect test-data 100k vs non-numeric 'Now' scale)."
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
     },
     {
       "id": "long_text-og_bwry-landscape-half_horizontal",
@@ -1038,7 +894,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', wrapped long title, and 3 formatted metrics fit cleanly without truncation."
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
     },
     {
       "id": "long_text-og_bwry-landscape-half_vertical",
@@ -1049,7 +905,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', wrapped title, description, and M1–M3 render cleanly without truncation."
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
     },
     {
       "id": "long_text-og_bwry-landscape-quadrant",
@@ -1060,7 +916,7 @@
       "image": "tests/images/long_text-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 2-line wrapped title fit cleanly inside the quadrant slot."
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
     },
     {
       "id": "long_text-og_bwry-portrait-full",
@@ -1071,7 +927,7 @@
       "image": "tests/images/long_text-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, and 3 formatted metrics fit cleanly (chart bars reflect test-data 100k vs non-numeric 'Now' scale)."
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
     },
     {
       "id": "long_text-og_bwry-portrait-half_horizontal",
@@ -1082,7 +938,7 @@
       "image": "tests/images/long_text-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', wrapped long title, and 3 formatted metrics fit cleanly without truncation."
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
     },
     {
       "id": "long_text-og_bwry-portrait-half_vertical",
@@ -1091,12 +947,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-description-clamp",
-        "og-portrait-half-vertical-title-bar-truncation"
-      ],
-      "assessment": "Hero and long title wrap cleanly, but description clamps at 2 lines ('...elevated lat...') despite open space and title bar truncates to 'Updat...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
     },
     {
       "id": "long_text-og_bwry-portrait-quadrant",
@@ -1105,11 +958,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-quadrant-long-title-clamp"
-      ],
-      "assessment": "'Synchronization' fits cleanly, but the long title clamps to '...Telemetry...' despite unused vertical room."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
     },
     {
       "id": "long_text-v2-landscape-full",
@@ -1120,7 +971,7 @@
       "image": "tests/images/long_text-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, and 3 formatted metrics fit cleanly (chart bars reflect test-data 100k vs non-numeric 'Now' scale)."
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
     },
     {
       "id": "long_text-v2-landscape-half_horizontal",
@@ -1129,11 +980,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "v2-landscape-half-horizontal-title-clamp"
-      ],
-      "assessment": "Hero 'Synchronization' and 3 metrics fit cleanly, but the long title clamps to '...Telemetry Sum...' at lg:title--large."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
     },
     {
       "id": "long_text-v2-landscape-half_vertical",
@@ -1144,7 +993,7 @@
       "image": "tests/images/long_text-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', wrapped title, description, and M1–M3 render cleanly without truncation."
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
     },
     {
       "id": "long_text-v2-landscape-quadrant",
@@ -1155,7 +1004,7 @@
       "image": "tests/images/long_text-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 2-line wrapped title fit cleanly inside the quadrant slot."
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
     },
     {
       "id": "long_text-v2-portrait-full",
@@ -1166,7 +1015,7 @@
       "image": "tests/images/long_text-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, and 3 formatted metrics fit cleanly (chart bars reflect test-data 100k vs non-numeric 'Now' scale)."
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
     },
     {
       "id": "long_text-v2-portrait-half_horizontal",
@@ -1177,7 +1026,7 @@
       "image": "tests/images/long_text-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', wrapped long title, and 3 formatted metrics fit cleanly without truncation."
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
     },
     {
       "id": "long_text-v2-portrait-half_vertical",
@@ -1188,7 +1037,7 @@
       "image": "tests/images/long_text-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', wrapped title, description, and M1–M3 render cleanly without truncation."
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
     },
     {
       "id": "long_text-v2-portrait-quadrant",
@@ -1199,7 +1048,7 @@
       "image": "tests/images/long_text-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 2-line wrapped title fit cleanly inside the quadrant slot."
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
     },
     {
       "id": "long_text-frame-landscape-full",
@@ -1208,11 +1057,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/long_text-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Unbreakable 'Synchronization' and long title wrap cleanly (chart shows only M1=100k due to test-data scale), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly on Frame."
     },
     {
       "id": "long_text-frame-landscape-half_horizontal",
@@ -1221,12 +1068,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_text-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Long hero 'Synchronization' is flush-left while the long title floats centered, and typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation on Frame."
     },
     {
       "id": "long_text-frame-landscape-half_vertical",
@@ -1235,11 +1079,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_text-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Long strings fit without overflow or truncation, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation on Frame."
     },
     {
       "id": "long_text-frame-landscape-quadrant",
@@ -1248,11 +1090,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_text-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Long strings fit without overflow or truncation, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile on Frame."
     },
     {
       "id": "long_text-frame-portrait-full",
@@ -1261,11 +1101,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_text-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Unbreakable 'Synchronization' and long title wrap cleanly (chart shows only M1=100k due to test-data scale), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly on Frame."
     },
     {
       "id": "long_text-frame-portrait-half_horizontal",
@@ -1274,12 +1112,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_text-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Long hero 'Synchronization' is flush-left while the long title floats centered, and typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation on Frame."
     },
     {
       "id": "long_text-frame-portrait-half_vertical",
@@ -1288,11 +1123,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_text-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Long strings fit without overflow or truncation, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation on Frame."
     },
     {
       "id": "long_text-frame-portrait-quadrant",
@@ -1301,11 +1134,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_text-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Long strings fit without overflow or truncation, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile on Frame."
     },
     {
       "id": "dense-og_png-landscape-full",
@@ -1316,7 +1147,7 @@
       "image": "tests/images/dense-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart (Now=999k), and 3 dense metrics align cleanly with zero clipping."
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
     },
     {
       "id": "dense-og_png-landscape-half_horizontal",
@@ -1325,11 +1156,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' centers away from it; 3 dense metrics render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
     },
     {
       "id": "dense-og_png-landscape-half_vertical",
@@ -1340,7 +1169,7 @@
       "image": "tests/images/dense-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, full description, and dense M1–M3 metrics fit cleanly."
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
     },
     {
       "id": "dense-og_png-landscape-quadrant",
@@ -1362,7 +1191,7 @@
       "image": "tests/images/dense-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart (Now=999k), and 3 dense metrics align cleanly with zero clipping."
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
     },
     {
       "id": "dense-og_png-portrait-half_horizontal",
@@ -1371,11 +1200,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' centers away from it; 3 dense metrics render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
     },
     {
       "id": "dense-og_png-portrait-half_vertical",
@@ -1384,12 +1211,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/dense-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-description-clamp",
-        "og-portrait-half-vertical-title-bar-truncation"
-      ],
-      "assessment": "Dense metrics stack cleanly, but description clamps at 2 lines ('...cache hit ra...') despite open space and title bar truncates to 'Synce...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
     },
     {
       "id": "dense-og_png-portrait-quadrant",
@@ -1411,7 +1235,7 @@
       "image": "tests/images/dense-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart (Now=999k), and 3 dense metrics align cleanly with zero clipping."
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
     },
     {
       "id": "dense-og_bwry-landscape-half_horizontal",
@@ -1420,11 +1244,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' centers away from it; 3 dense metrics render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
     },
     {
       "id": "dense-og_bwry-landscape-half_vertical",
@@ -1435,7 +1257,7 @@
       "image": "tests/images/dense-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, full description, and dense M1–M3 metrics fit cleanly."
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
     },
     {
       "id": "dense-og_bwry-landscape-quadrant",
@@ -1457,7 +1279,7 @@
       "image": "tests/images/dense-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart (Now=999k), and 3 dense metrics align cleanly with zero clipping."
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
     },
     {
       "id": "dense-og_bwry-portrait-half_horizontal",
@@ -1466,11 +1288,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' centers away from it; 3 dense metrics render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
     },
     {
       "id": "dense-og_bwry-portrait-half_vertical",
@@ -1479,12 +1299,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/dense-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-portrait-half-vertical-description-clamp",
-        "og-portrait-half-vertical-title-bar-truncation"
-      ],
-      "assessment": "Dense metrics stack cleanly, but description clamps at 2 lines ('...cache hit ra...') despite open space and title bar truncates to 'Synce...'."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
     },
     {
       "id": "dense-og_bwry-portrait-quadrant",
@@ -1506,7 +1323,7 @@
       "image": "tests/images/dense-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart (Now=999k), and 3 dense metrics align cleanly with zero clipping."
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
     },
     {
       "id": "dense-v2-landscape-half_horizontal",
@@ -1515,11 +1332,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dense-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' centers away from it; 3 dense metrics render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
     },
     {
       "id": "dense-v2-landscape-half_vertical",
@@ -1530,7 +1345,7 @@
       "image": "tests/images/dense-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, full description, and dense M1–M3 metrics fit cleanly."
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
     },
     {
       "id": "dense-v2-landscape-quadrant",
@@ -1552,7 +1367,7 @@
       "image": "tests/images/dense-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart (Now=999k), and 3 dense metrics align cleanly with zero clipping."
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
     },
     {
       "id": "dense-v2-portrait-half_horizontal",
@@ -1561,11 +1376,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' centers away from it; 3 dense metrics render cleanly."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
     },
     {
       "id": "dense-v2-portrait-half_vertical",
@@ -1576,7 +1389,7 @@
       "image": "tests/images/dense-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, full description, and dense M1–M3 metrics fit cleanly."
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
     },
     {
       "id": "dense-v2-portrait-quadrant",
@@ -1596,11 +1409,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/dense-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "999,999 hero, green 'Peak Traffic' badge, column chart, and metrics render cleanly, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly on Frame."
     },
     {
       "id": "dense-frame-landscape-half_horizontal",
@@ -1609,12 +1420,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dense-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' floats centered, and text is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics on Frame."
     },
     {
       "id": "dense-frame-landscape-half_vertical",
@@ -1623,11 +1431,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/dense-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Dense formatted metrics render without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation on Frame."
     },
     {
       "id": "dense-frame-landscape-quadrant",
@@ -1636,11 +1442,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/dense-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Dense formatted metrics render without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility on Frame."
     },
     {
       "id": "dense-frame-portrait-full",
@@ -1649,11 +1453,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/dense-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "999,999 hero, green 'Peak Traffic' badge, column chart, and metrics render cleanly, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly on Frame."
     },
     {
       "id": "dense-frame-portrait-half_horizontal",
@@ -1662,12 +1464,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dense-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment"
-      ],
-      "assessment": "Hero '999,999' sits flush-left while 'Active Requests Per Minute' floats centered, and text is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics on Frame."
     },
     {
       "id": "dense-frame-portrait-half_vertical",
@@ -1676,11 +1475,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/dense-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Dense formatted metrics render without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation on Frame."
     },
     {
       "id": "dense-frame-portrait-quadrant",
@@ -1689,11 +1486,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dense-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Dense formatted metrics render without clipping, but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility on Frame."
     },
     {
       "id": "toggled-og_png-landscape-full",
@@ -1704,7 +1499,7 @@
       "image": "tests/images/toggled-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden as configured."
+      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
     },
     {
       "id": "toggled-og_png-landscape-half_horizontal",
@@ -1713,12 +1508,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics (0, 0, 0) still render despite show_details='false', and '0%' is flush-left while 'Fallback Instance Title' centers."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
     },
     {
       "id": "toggled-og_png-landscape-half_vertical",
@@ -1729,7 +1521,7 @@
       "image": "tests/images/toggled-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden; short '23:59' timestamp fits cleanly."
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
     },
     {
       "id": "toggled-og_png-landscape-quadrant",
@@ -1751,7 +1543,7 @@
       "image": "tests/images/toggled-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden as configured."
+      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
     },
     {
       "id": "toggled-og_png-portrait-half_horizontal",
@@ -1760,12 +1552,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics (0, 0, 0) still render despite show_details='false', and '0%' is flush-left while 'Fallback Instance Title' centers."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
     },
     {
       "id": "toggled-og_png-portrait-half_vertical",
@@ -1776,7 +1565,7 @@
       "image": "tests/images/toggled-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden; short '23:59' timestamp fits cleanly."
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
     },
     {
       "id": "toggled-og_png-portrait-quadrant",
@@ -1798,7 +1587,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge (red BWRY badge), '0%', and fallback title center cleanly with chart and secondary metrics hidden as configured."
+      "assessment": "Offline badge (red BWRY badge), '0%', and fallback title center cleanly with chart and secondary metrics hidden."
     },
     {
       "id": "toggled-og_bwry-landscape-half_horizontal",
@@ -1807,12 +1596,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics (0, 0, 0) still render despite show_details='false', and '0%' is flush-left while 'Fallback Instance Title' centers."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
     },
     {
       "id": "toggled-og_bwry-landscape-half_vertical",
@@ -1823,7 +1609,7 @@
       "image": "tests/images/toggled-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden; short '23:59' timestamp fits cleanly."
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
     },
     {
       "id": "toggled-og_bwry-landscape-quadrant",
@@ -1845,7 +1631,7 @@
       "image": "tests/images/toggled-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge (red BWRY badge), '0%', and fallback title center cleanly with chart and secondary metrics hidden as configured."
+      "assessment": "Offline badge (red BWRY badge), '0%', and fallback title center cleanly with chart and secondary metrics hidden."
     },
     {
       "id": "toggled-og_bwry-portrait-half_horizontal",
@@ -1854,12 +1640,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics (0, 0, 0) still render despite show_details='false', and '0%' is flush-left while 'Fallback Instance Title' centers."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
     },
     {
       "id": "toggled-og_bwry-portrait-half_vertical",
@@ -1870,7 +1653,7 @@
       "image": "tests/images/toggled-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden; short '23:59' timestamp fits cleanly."
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
     },
     {
       "id": "toggled-og_bwry-portrait-quadrant",
@@ -1892,7 +1675,7 @@
       "image": "tests/images/toggled-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden as configured."
+      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
     },
     {
       "id": "toggled-v2-landscape-half_horizontal",
@@ -1901,12 +1684,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/toggled-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics (0, 0, 0) still render despite show_details='false', and '0%' is flush-left while 'Fallback Instance Title' centers."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
     },
     {
       "id": "toggled-v2-landscape-half_vertical",
@@ -1917,7 +1697,7 @@
       "image": "tests/images/toggled-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden; short '23:59' timestamp fits cleanly."
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
     },
     {
       "id": "toggled-v2-landscape-quadrant",
@@ -1939,7 +1719,7 @@
       "image": "tests/images/toggled-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden as configured."
+      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
     },
     {
       "id": "toggled-v2-portrait-half_horizontal",
@@ -1948,12 +1728,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics (0, 0, 0) still render despite show_details='false', and '0%' is flush-left while 'Fallback Instance Title' centers."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
     },
     {
       "id": "toggled-v2-portrait-half_vertical",
@@ -1964,7 +1741,7 @@
       "image": "tests/images/toggled-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden; short '23:59' timestamp fits cleanly."
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
     },
     {
       "id": "toggled-v2-portrait-quadrant",
@@ -1984,11 +1761,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/toggled-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Offline error badge and '0%' render cleanly with details hidden (in full/half_vertical), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden on Frame."
     },
     {
       "id": "toggled-frame-landscape-half_horizontal",
@@ -1997,13 +1772,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/toggled-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics still appear despite show_details='false', hero '0%' and title are misaligned, and text is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden on Frame."
     },
     {
       "id": "toggled-frame-landscape-half_vertical",
@@ -2012,11 +1783,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/toggled-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Offline error badge and '0%' render cleanly with details hidden (in full/half_vertical), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden on Frame."
     },
     {
       "id": "toggled-frame-landscape-quadrant",
@@ -2025,11 +1794,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/toggled-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Offline error badge and '0%' render cleanly with details hidden (in full/half_vertical), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile on Frame."
     },
     {
       "id": "toggled-frame-portrait-full",
@@ -2038,11 +1805,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/toggled-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Offline error badge and '0%' render cleanly with details hidden (in full/half_vertical), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden on Frame."
     },
     {
       "id": "toggled-frame-portrait-half_horizontal",
@@ -2051,13 +1816,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/toggled-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography",
-        "half-horizontal-hero-misalignment",
-        "half-horizontal-ignores-show-details"
-      ],
-      "assessment": "Secondary metrics still appear despite show_details='false', hero '0%' and title are misaligned, and text is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden on Frame."
     },
     {
       "id": "toggled-frame-portrait-half_vertical",
@@ -2066,11 +1827,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/toggled-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Offline error badge and '0%' render cleanly with details hidden (in full/half_vertical), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden on Frame."
     },
     {
       "id": "toggled-frame-portrait-quadrant",
@@ -2079,11 +1838,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/toggled-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-underscaled-typography"
-      ],
-      "assessment": "Offline error badge and '0%' render cleanly with details hidden (in full/half_vertical), but typography is under-scaled on Frame."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile on Frame."
     }
   ]
 }
