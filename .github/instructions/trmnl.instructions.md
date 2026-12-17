@@ -47,9 +47,16 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
    npm run layout:report
    ```
    Parses `report/report.json`, copies scenario screenshots into `tests/images/`, and generates `tests/LAYOUT_TESTS.md` with pass/fail summaries and Markdown image tables for PR review.
+5. **Persistent Visual Layout Audit (`docs/layout-audit/`)**:
+   ```bash
+   npm run layout:sheets   # Optional: build 2x2 contact sheets in _build/contact-sheets/
+   npm run layout:audit    # Validate docs/layout-audit/layout-render-assessments.json & regenerate HTML report
+   ```
+   Visually inspect every rendering in `tests/images/`, record reusable findings with Framework 3.4-valid fixes in `docs/layout-audit/layout-render-assessments.json`, and regenerate `docs/layout-audit/layout-audit-report.html`. See [`docs/layout-audit/README.md`](../../docs/layout-audit/README.md) for the full rubric and AI reviewer prompt.
 
 ## Layout Hardening Rules (Framework 3.4)
 
+- **Device-Prefix Rule**: `sm:` targets Kindle; `md:` targets OG and Frame (`screen--frame` + `screen--md`); `lg:` targets TRMNL X (`screen--lg`). There is no `frame:` or `xl:` prefix — branch in Liquid on `trmnl.device.model == 'frame'` or `trmnl.device.width` for Frame-specific scaling.
 - **Prevent Horizontal Blowout**: Pair `w--full w--max-full w--min-0` on flex/grid containers (`.item`, `.content`, `.flex`, `.grid`) and `data-fit-value="true"` spans.
 - **Step Down `value--*` for Long Text**: `data-fit-value` / `data-value-fit-max-height` constrains height, not single-word width; step down initial `value--*` sizes in Liquid when strings are long.
 - **Portrait Breakpoint Cascade**: Override `md:*` / `lg:*` with `md:portrait:*` and `lg:portrait:*` (and `portrait:grid--cols-1` for OG portrait), plus `data-clamp` on secondary cards.
