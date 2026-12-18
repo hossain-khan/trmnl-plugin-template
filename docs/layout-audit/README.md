@@ -15,7 +15,7 @@ A persistent, repeatable visual quality audit for every rendered layout screensh
 
 ## Current Coverage
 
-- **Matrix**: `5 variations × 4 devices × 2 orientations × 4 views = 160 renderings`
+- **Matrix**: `6 variations × 4 devices × 2 orientations × 4 views = 192 renderings` (including `dark_mode`)
 - **Source**: [`tests/LAYOUT_TESTS.md`](../../tests/LAYOUT_TESTS.md) & [`tests/images/`](../../tests/images/)
 - **Guarantee**: `scripts/generate-layout-audit-report.py` scans every `tests/images/*.png` on disk and exits non-zero if any screenshot is missing an assessment, has an invalid status, or references an unknown finding.
 
@@ -33,7 +33,7 @@ Status is **strictly derived** from `issue_ids` and each finding's `severity` (`
 |---|---|
 | **❌ Broken** | Horizontal or vertical overflow past the view slot; cut/clipped glyphs; overlapping hero, chart, or metric text; blank/unrendered view or missing Highcharts canvas when `show_details` is enabled; missing required data or setup prompt. |
 | **⚠️ Warning** | Functional and overflow-free, but visibly imperfect: under-scaled typography/whitespace on TRMNL Frame (`2560×1440`), misaligned hero value vs. title, custom field toggle (`show_details=false`) ignored in a view, stale timestamp metadata leaking into the unconfigured empty state, or premature `...` clamping / title-bar truncation where usable space exists. |
-| **✅ Pass** | Clean visual hierarchy, crisp alignment, readable e-ink contrast (1-bit, 4-bit, BWRY, 6-color), intentional clamping only where space is genuinely exhausted, and accurate behavior for toggles and empty states. |
+| **✅ Pass** | Clean visual hierarchy, crisp alignment, readable e-ink contrast (1-bit, 4-bit, BWRY, 6-color, and inverted dark mode), adapted chart/title-bar/icon colors, intentional clamping only where space is genuinely exhausted, and accurate behavior for toggles and empty states. |
 
 > **Note on intentional behavior**: Do not invent a warning for deliberate product decisions (e.g. hiding secondary metrics when `show_details` is `"false"`, omitting `.instance` on `quadrant`, or chart bar proportions driven by test fixture numbers). Record those as neutral observations in `assessment`.
 
