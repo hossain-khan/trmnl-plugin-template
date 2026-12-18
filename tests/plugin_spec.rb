@@ -202,6 +202,14 @@ RSpec.describe 'Devel TRMNL' do
         },
         fields: { 'show_details' => 'false', 'custom_title' => '' },
         expected_text: '0%'
+      },
+      {
+        id: 'dark_mode',
+        label: 'Dark mode (inverted palette)',
+        payload: {},
+        fields: {},
+        dark_mode: true,
+        expected_text: 'Example Value'
       }
     ]
 
@@ -221,6 +229,7 @@ RSpec.describe 'Devel TRMNL' do
                   custom_fields: custom_fields.merge(scenario[:fields])
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'
+                render_opts[:dark_mode] = true if scenario[:dark_mode]
                 screen = trmnl.render(**render_opts)
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
                 expect(screen).to have_no_cut_text

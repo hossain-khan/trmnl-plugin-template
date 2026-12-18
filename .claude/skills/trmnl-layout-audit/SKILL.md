@@ -65,6 +65,7 @@ Evaluate each rendering against:
   - Stale metadata/timestamps leaking into an empty/unconfigured fallback state.
   - Premature `...` clamping or title-bar truncation where usable space exists.
   - Poor contrast on 1-bit, 4-bit, BWRY (`color-4bwry`), or 6-color (`color-6a`) panels.
+  - Poor contrast or unadapted elements in the `dark_mode` variation (inverted black background; verify white-on-black text, badges, title bar, adaptive icons, and chart axes/series).
 - **Pass (`✅`)**: Crisp visual hierarchy, proper alignment, readable contrast, intentional clamping only where space is genuinely exhausted, and accurate toggles/empty states.
 
 > Do not invent warnings for intentional product decisions or test-fixture quirks (e.g., chart bar proportions from synthetic test numbers). Note those neutrally in `assessment`.

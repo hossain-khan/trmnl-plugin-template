@@ -395,29 +395,29 @@
       <div class="hero-top">
         <div>
           <h1>Devel TRMNL — Layout Render Audit</h1>
-          <p class="hero-sub">5 variations × 4 devices × 2 orientations × 4 views = 160 renderings</p>
+          <p class="hero-sub">6 variations × 4 devices × 2 orientations × 4 views = 192 renderings</p>
         </div>
         <div>
           <a class="btn-link" href="README.md">Audit Workflow README &rarr;</a>
         </div>
       </div>
       <div class="hero-meta">
-        <span>Updated: <strong>2026-12-16</strong></span>
-        <span>Commit: <strong class="mono-id">e041da8</strong></span>
+        <span>Updated: <strong>2026-12-17</strong></span>
+        <span>Commit: <strong class="mono-id">a6937be</strong></span>
         <span>Source: <strong>tests/LAYOUT_TESTS.md / tests/images/</strong></span>
-        <span>Summary: <strong>✅ 160 · ⚠️ 0 · ❌ 0</strong></span>
+        <span>Summary: <strong>✅ 192 · ⚠️ 0 · ❌ 0</strong></span>
       </div>
     </header>
 
     <section class="stats-grid" aria-label="Audit Summary">
       <div class="stat-card">
         <div class="stat-label">Total Renderings</div>
-        <div class="stat-value">160</div>
+        <div class="stat-value">192</div>
         <div class="stat-pct">100.0% of tests/images/</div>
       </div>
       <div class="stat-card stat-card--pass">
         <div class="stat-label">✅ Pass</div>
-        <div class="stat-value">160</div>
+        <div class="stat-value">192</div>
         <div class="stat-pct">100.0%</div>
       </div>
       <div class="stat-card stat-card--warning">
@@ -562,6 +562,23 @@
               </td>
             </tr>
             
+            <tr>
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>Default sample data rendered with dark_mode: true across all devices, palettes, orientations, and views to verify white-on-black contrast, adaptive charts, and inverted chrome.</td>
+              <td class="num"><span class="pill pill--pass">32</span></td>
+              <td class="num"><span class="pill pill--warning">0</span></td>
+              <td class="num"><span class="pill pill--broken">0</span></td>
+              <td class="num"><strong>32</strong></td>
+              <td class="actions-col">
+                <button type="button" class="btn-link" data-jump-variation="dark_mode">
+                  Filter &rarr;
+                </button>
+              </td>
+            </tr>
+            
           </tbody>
         </table>
       </div>
@@ -607,6 +624,7 @@
 <option value="long_text">Very long text &amp; unbreakable words (long_text)</option>
 <option value="dense">Dense / high-volume data (dense)</option>
 <option value="toggled">Alternate formats &amp; custom field toggles (toggled)</option>
+<option value="dark_mode">Dark mode (inverted palette) (dark_mode)</option>
         </select>
 
         <select id="filter-device" aria-label="Filter by device">
@@ -635,7 +653,7 @@
 
         <button type="button" id="filter-reset" class="btn-reset">Reset</button>
 
-        <span id="row-count" class="row-count">Showing 160 of 160</span>
+        <span id="row-count" class="row-count">Showing 192 of 192</span>
       </div>
 
       <div class="table-wrap">
@@ -7370,6 +7388,1350 @@
                 <span class="pill pill--pass">✅ Pass</span>
               </td>
               <td class="assessment-cell">&#x27;0%&#x27; and &#x27;Fallback Instance Title&#x27; center cleanly in the quadrant tile on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="dark_mode-og_png-landscape-full dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_png-landscape-half_horizontal dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="dark_mode-og_png-landscape-half_vertical dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="dark_mode-og_png-landscape-quadrant dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) landscape quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-landscape-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-landscape-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-landscape-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="dark_mode-og_png-portrait-full dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_png-portrait-half_horizontal dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="dark_mode-og_png-portrait-half_vertical dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_png"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="dark_mode-og_png-portrait-quadrant dark_mode dark mode (inverted palette) og_png trmnl og (monochrome) portrait quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on og (1-bit).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG (Monochrome)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_png</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · 1-bit/2-bit gray</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_png-portrait-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_png-portrait-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_png-portrait-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG (Monochrome) (og_png) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on OG (1-bit).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="dark_mode-og_bwry-landscape-full dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_bwry-landscape-half_horizontal dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="dark_mode-og_bwry-landscape-half_vertical dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="dark_mode-og_bwry-landscape-quadrant dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) landscape quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-landscape-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-landscape-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-landscape-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="dark_mode-og_bwry-portrait-full dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-full"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="dark_mode-og_bwry-portrait-half_horizontal dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="dark_mode-og_bwry-portrait-half_vertical dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="og_bwry"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="dark_mode-og_bwry-portrait-quadrant dark_mode dark mode (inverted palette) og_bwry trmnl og color (bwry) portrait quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on og color (bwry).  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL OG Color (BWRY)</div>
+                <div class="meta-line">
+                  <span class="mono-id">og_bwry</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">800×480 / 480×800 · color-4bwry</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-og_bwry-portrait-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-og_bwry-portrait-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-og_bwry-portrait-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL OG Color (BWRY) (og_bwry) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on OG Color (BWRY).</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="dark_mode-v2-landscape-full dark_mode dark mode (inverted palette) v2 trmnl x landscape full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-full"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="dark_mode-v2-landscape-half_horizontal dark_mode dark mode (inverted palette) v2 trmnl x landscape half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="dark_mode-v2-landscape-half_vertical dark_mode dark mode (inverted palette) v2 trmnl x landscape half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="dark_mode-v2-landscape-quadrant dark_mode dark mode (inverted palette) v2 trmnl x landscape quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-landscape-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-landscape-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-v2-landscape-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="dark_mode-v2-portrait-full dark_mode dark mode (inverted palette) v2 trmnl x portrait full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-full"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="dark_mode-v2-portrait-half_horizontal dark_mode dark mode (inverted palette) v2 trmnl x portrait half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="dark_mode-v2-portrait-half_vertical dark_mode dark mode (inverted palette) v2 trmnl x portrait half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="v2"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="dark_mode-v2-portrait-quadrant dark_mode dark mode (inverted palette) v2 trmnl x portrait quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on trmnl x.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL X</div>
+                <div class="meta-line">
+                  <span class="mono-id">v2</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">1872×1404 / 1404×1872 · 4-bit gray (lg)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-v2-portrait-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-v2-portrait-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-v2-portrait-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL X (v2) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on TRMNL X.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="full"
+              data-search="dark_mode-frame-landscape-full dark_mode dark mode (inverted palette) frame trmnl frame landscape full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-landscape-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-landscape-full"
+                >
+                  <img src="../../tests/images/dark_mode-frame-landscape-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="half_horizontal"
+              data-search="dark_mode-frame-landscape-half_horizontal dark_mode dark mode (inverted palette) frame trmnl frame landscape half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-landscape-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-landscape-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-frame-landscape-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="half_vertical"
+              data-search="dark_mode-frame-landscape-half_vertical dark_mode dark mode (inverted palette) frame trmnl frame landscape half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-landscape-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-landscape-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-frame-landscape-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="landscape"
+              data-view="quadrant"
+              data-search="dark_mode-frame-landscape-quadrant dark_mode dark mode (inverted palette) frame trmnl frame landscape quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">landscape</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-landscape-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-landscape-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-frame-landscape-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · landscape · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="full"
+              data-search="dark_mode-frame-portrait-full dark_mode dark mode (inverted palette) frame trmnl frame portrait full full pass dark-mode full view renders crisp white-on-black with readable &#x27;online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Full</div>
+                <div class="meta-dim">Full screen (100% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-portrait-full.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Full (Full screen (100% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-portrait-full"
+                >
+                  <img src="../../tests/images/dark_mode-frame-portrait-full.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Full (Full screen (100% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode full view renders crisp white-on-black with readable &#x27;Online&#x27; badge, hero &#x27;42&#x27;, chart axes/series, and 3 metrics on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="half_horizontal"
+              data-search="dark_mode-frame-portrait-half_horizontal dark_mode dark mode (inverted palette) frame trmnl frame portrait half_horizontal half horizontal pass dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Horizontal</div>
+                <div class="meta-dim">Top/Bottom 1Tx1B (100% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-portrait-half_horizontal.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-portrait-half_horizontal"
+                >
+                  <img src="../../tests/images/dark_mode-frame-portrait-half_horizontal.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Half Horizontal (Top/Bottom 1Tx1B (100% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode hero &#x27;42&#x27; and 3 metrics stay legible white-on-black with an inverted title bar on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="half_vertical"
+              data-search="dark_mode-frame-portrait-half_vertical dark_mode dark mode (inverted palette) frame trmnl frame portrait half_vertical half vertical pass dark-mode badge, hero &#x27;42&#x27;, description, and m1–m3 metrics maintain crisp white-on-black contrast on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Half Vertical</div>
+                <div class="meta-dim">Left/Right 1Lx1R (50% × 100%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-portrait-half_vertical.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-portrait-half_vertical"
+                >
+                  <img src="../../tests/images/dark_mode-frame-portrait-half_vertical.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Half Vertical (Left/Right 1Lx1R (50% × 100%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode badge, hero &#x27;42&#x27;, description, and M1–M3 metrics maintain crisp white-on-black contrast on Frame.</td>
+              <td class="issues-cell"><span class="muted">None</span></td>
+            </tr>
+            
+            <tr
+              data-status="pass"
+              data-variation="dark_mode"
+              data-device="frame"
+              data-orientation="portrait"
+              data-view="quadrant"
+              data-search="dark_mode-frame-portrait-quadrant dark_mode dark mode (inverted palette) frame trmnl frame portrait quadrant quadrant pass dark-mode &#x27;42&#x27; and &#x27;example value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on frame.  "
+            >
+              <td>
+                <div class="cell-title">Dark mode (inverted palette)</div>
+                <div class="mono-id">dark_mode</div>
+              </td>
+              <td>
+                <div class="cell-title">TRMNL Frame</div>
+                <div class="meta-line">
+                  <span class="mono-id">frame</span> ·
+                  <span class="badge-orient">portrait</span>
+                </div>
+                <div class="meta-dim">2560×1440 / 1440×2560 · color-6a (md + frame)</div>
+              </td>
+              <td>
+                <div class="cell-title">Quadrant</div>
+                <div class="meta-dim">Quarter 2×2 tile (50% × 50%)</div>
+              </td>
+              <td class="thumb-cell">
+                <button
+                  type="button"
+                  class="thumb-btn"
+                  data-lightbox-src="../../tests/images/dark_mode-frame-portrait-quadrant.png"
+                  data-lightbox-caption="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))"
+                  aria-label="Inspect full screenshot for dark_mode-frame-portrait-quadrant"
+                >
+                  <img src="../../tests/images/dark_mode-frame-portrait-quadrant.png" alt="Dark mode (inverted palette) (dark_mode) · TRMNL Frame (frame) · portrait · Quadrant (Quarter 2×2 tile (50% × 50%))" loading="lazy" />
+                </button>
+              </td>
+              <td>
+                <span class="pill pill--pass">✅ Pass</span>
+              </td>
+              <td class="assessment-cell">Dark-mode &#x27;42&#x27; and &#x27;Example Value&#x27; center cleanly on black with an inverted title bar in the quadrant tile on Frame.</td>
               <td class="issues-cell"><span class="muted">None</span></td>
             </tr>
             
